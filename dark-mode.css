@@ -2,14 +2,44 @@
 html[data-hanyang-dark] {
   color-scheme: dark !important;
   --hy-bg: #141414;
-  --hy-surface: #141414;
+  --hy-surface: var(--hy-bg);
+  --hy-card: #1c1c1c;
+  --hy-overlay: #202020;
+  --hy-control: #282828;
+  --hy-hover: #383838;
+  --hy-selected: #444444;
   --hy-surface-raised: #24272b;
   --hy-border: #3a4652;
   --hy-text: #f0f2f4;
   --hy-muted: #c6ccd2;
   --hy-link: #a9d7fa;
-  --hy-accent: #67afe8;
   background: var(--hy-bg) !important;
+}
+
+/* Shared InstUI accent tokens also cover nested badges, icons, and text buttons. */
+html[data-hanyang-dark],
+html[data-hanyang-dark] .fOyUs_bGBk {
+  --ic-link-color: var(--hy-link) !important;
+  --cnWSA-colorPrimary: var(--hy-link) !important;
+  --cnWSA-color: var(--hy-bg) !important;
+  --cjUyb-brandColor: var(--hy-link) !important;
+  --esvoZ-brandColor: var(--hy-link) !important;
+  --emyav-brandColor: var(--hy-link) !important;
+  --eHiXd-linkColor: var(--hy-link) !important;
+  --eHiXd-ghostColor: var(--hy-link) !important;
+  --eHiXd-ghostBorderColor: var(--hy-link) !important;
+  --eHiXd-iconHoverColor: var(--hy-link) !important;
+}
+
+/* LearningX tools embedded in course pages use their own document. */
+html[data-hanyang-dark][data-hanyang-frame],
+html[data-hanyang-dark][data-hanyang-frame] :where(
+  body, #root, main, section, article, div, header, footer, ul, li,
+  table, tr, th, td
+) {
+  background-color: var(--hy-bg) !important;
+  color: var(--hy-text) !important;
+  border-color: #41464b !important;
 }
 
 html[data-hanyang-dark] body,
@@ -20,7 +50,6 @@ html[data-hanyang-dark] #main,
 html[data-hanyang-dark] #main_content,
 html[data-hanyang-dark] #content,
 html[data-hanyang-dark] #dashboard,
-html[data-hanyang-dark] #dashboard.ic-Dashboard,
 html[data-hanyang-dark] .ic-dashboard-app,
 html[data-hanyang-dark] .ic-Dashboard__content,
 html[data-hanyang-dark] .ic-Dashboard__contentWrapper,
@@ -29,8 +58,6 @@ html[data-hanyang-dark] .ic-Layout-contentWrapper,
 html[data-hanyang-dark] .ic-Layout-contentMain,
 html[data-hanyang-dark] .ic-Dashboard,
 html[data-hanyang-dark] .ic-Dashboard-header__layout,
-html[data-hanyang-dark] .ic-DashboardCard__details,
-html[data-hanyang-dark] .ic-DashboardCard__header_content,
 html[data-hanyang-dark] .ic-Action-header,
 html[data-hanyang-dark] .ic-app-nav-toggle-and-crumbs,
 html[data-hanyang-dark] .context_module,
@@ -39,11 +66,21 @@ html[data-hanyang-dark] .discussionTopic,
 html[data-hanyang-dark] .user_content,
 html[data-hanyang-dark] .wiki-page,
 html[data-hanyang-dark] .show-content,
-html[data-hanyang-dark] .pages.show,
+html[data-hanyang-dark] .pages,
 html[data-hanyang-dark] .assignment,
-html[data-hanyang-dark] .syllabus {
+html[data-hanyang-dark] .syllabus,
+html[data-hanyang-dark] [role="dialog"]:has(.GradesDisplay-styles__course),
+html[data-hanyang-dark] [role="dialog"]:has(.GradesDisplay-styles__course) div,
+html[data-hanyang-dark] #minical,
+html[data-hanyang-dark] #minical .fc-body,
+html[data-hanyang-dark] #context-list-holder {
   background: var(--hy-bg) !important;
   color: var(--hy-text) !important;
+}
+
+/* Canvas's content-height sidebar divider can stop midway down the page. */
+html[data-hanyang-dark] :is(#main, .ic-Layout-columns, .ic-Layout-contentWrapper, #left-side) {
+  border-inline: 0 !important;
 }
 
 html[data-hanyang-dark] #left-side,
@@ -63,16 +100,54 @@ html[data-hanyang-dark] .ic-app-header,
 html[data-hanyang-dark] .ic-app-header a,
 html[data-hanyang-dark] .ic-app-header button,
 html[data-hanyang-dark] .ic-app-header svg,
-html[data-hanyang-dark] .ic-app-header__main-navigation a,
-html[data-hanyang-dark] .ic-app-header__secondary-navigation a {
+html[data-hanyang-dark] #dashboard-planner-header button svg,
+html[data-hanyang-dark][data-hanyang-frame] :is(
+  summary, button, [role="button"]
+) :is(i, svg, [class*="icon"], [class*="Icon"]) {
   color: var(--hy-text) !important;
   fill: currentColor !important;
 }
 
 html[data-hanyang-dark] .ic-DashboardCard,
+html[data-hanyang-dark] .ic-DashboardCard__details,
 html[data-hanyang-dark] .ic-DashboardCard__header,
 html[data-hanyang-dark] .ic-DashboardCard__footer,
-html[data-hanyang-dark] .ic-DashboardCard__header_content {
+html[data-hanyang-dark] .ic-DashboardCard__header_content,
+html[data-hanyang-dark] .fhWLw_blJt,
+html[data-hanyang-dark] :is(h1, h2, h3, h4, h5, h6, p, li, label),
+html[data-hanyang-dark] .fCrpb_bGBk:not(:where(a *, button *)),
+html[data-hanyang-dark] #dashboard-planner :is(
+  .planner-day h2, .planner-day h2 div, .PlannerItem-styles__type,
+  .PlannerItem-styles__title, .PlannerItem-styles__secondary,
+  .PlannerItem-styles__due, .PlannerItem-styles__metrics
+),
+html[data-hanyang-dark] #dashboard-planner :is(
+  .planner-day h2, .PlannerItem-styles__type, .PlannerItem-styles__title,
+  .PlannerItem-styles__secondary, .PlannerItem-styles__due, .PlannerItem-styles__metrics
+) span:not(a span):not([role="img"] span),
+html[data-hanyang-dark] [role="dialog"]:has(.GradesDisplay-styles__course) :is(h2, span):not(a span),
+html[data-hanyang-dark] .ig-header button,
+html[data-hanyang-dark] .ig-header h2,
+html[data-hanyang-dark] .header-bar button,
+html[data-hanyang-dark] .headerBar button,
+html[data-hanyang-dark] :is(.comments, .submission-details-comments) .comment,
+html[data-hanyang-dark] .react-rubric :is(caption, .react-rubric-cell, .rating-tier, span):not(:where(a *, button *)),
+html[data-hanyang-dark] .quiz_score,
+html[data-hanyang-dark] #context-list-holder :is(label, span),
+html[data-hanyang-dark] .messages > li :is(span, div),
+html[data-hanyang-dark][data-hanyang-frame] :where(span):not(:where(
+  a *, button *, [role="button"] *, [role="img"], [role="img"] *,
+  [class*="icon" i], [class*="icon" i] *,
+  .text-primary, .text-info, .badge-primary, .badge-info, .label-primary, .label-info,
+  :is(.badge, .label, .text-muted, .text-secondary, .text-primary, .text-info,
+    .badge-primary, .badge-info, .label-primary, .label-info) *
+)),
+html[data-hanyang-dark][data-hanyang-frame] summary::marker,
+html[data-hanyang-dark] #nav-tray-portal label,
+html[data-hanyang-dark] #nav-tray-portal label span,
+html[data-hanyang-dark] :is(.ic-avatar, .avatar, .avatar-initials, .ic-avatar__initials):not(:has(img)):not([style*="url(" i]) :not(.screenreader-only),
+html[data-hanyang-dark] span[data-fs-exclude="true"][role="img"]:has(> img:not([src]), > img[src=""]) > span[aria-hidden="true"],
+html[data-hanyang-dark][data-hanyang-login] :is(h1, h2, p, label, dt, dd, address, #bottom span, .title, .title_txt, .copyright) {
   color: var(--hy-text) !important;
 }
 
@@ -90,10 +165,15 @@ html[data-hanyang-dark] .ic-Alert,
 html[data-hanyang-dark] .ic-Alert *,
 html[data-hanyang-dark] .alert,
 html[data-hanyang-dark] .alert *,
-html[data-hanyang-dark] [role="alert"] {
-  background-color: var(--hy-surface) !important;
+html[data-hanyang-dark] .muted-notice,
+html[data-hanyang-dark] .muted-notice *,
+html[data-hanyang-dark] [role="alert"],
+html[data-hanyang-dark] .cvphu_bgqc,
+html[data-hanyang-dark] .cvphu_bgqc :is(.cvphu_caGd, button, button > span) {
+  background: var(--hy-surface) !important;
   color: var(--hy-text) !important;
   border-color: var(--hy-border) !important;
+  text-shadow: none !important;
 }
 
 html[data-hanyang-dark] .ic-DashboardCard__header_image,
@@ -102,37 +182,30 @@ html[data-hanyang-dark] .ic-DashboardCard__header_image img {
   filter: none !important;
 }
 
-html[data-hanyang-dark] a,
-html[data-hanyang-dark] .ic-app a:not(.Button),
-html[data-hanyang-dark] .ic-app-header__logomark {
-  color: var(--hy-link) !important;
+html[data-hanyang-dark] a :where(span, b, strong, em),
+html[data-hanyang-dark] .ui-button .ui-button-text,
+html[data-hanyang-dark] .question .header *,
+html[data-hanyang-dark] .quiz_score * {
+  color: inherit !important;
 }
 
-html[data-hanyang-dark] h1,
-html[data-hanyang-dark] h2,
-html[data-hanyang-dark] h3,
-html[data-hanyang-dark] h4,
-html[data-hanyang-dark] h5,
-html[data-hanyang-dark] h6,
-html[data-hanyang-dark] p,
-html[data-hanyang-dark] li,
-html[data-hanyang-dark] label,
-html[data-hanyang-dark] .ic-DashboardCard__course-title,
-html[data-hanyang-dark] .ic-DashboardCard__header-term {
-  color: var(--hy-text) !important;
-}
-
-html[data-hanyang-dark] .ic-DashboardCard__header-term,
 html[data-hanyang-dark] .subtitle,
 html[data-hanyang-dark] .context,
 html[data-hanyang-dark] .date,
 html[data-hanyang-dark] .details,
-html[data-hanyang-dark] .muted {
+html[data-hanyang-dark] .muted,
+html[data-hanyang-dark] input::placeholder,
+html[data-hanyang-dark] textarea::placeholder,
+html[data-hanyang-dark] #right-side :is(.context, .details, .muted),
+html[data-hanyang-dark] #right-side :is(span, b, strong),
+html[data-hanyang-dark] :is(.student-group-header, .student-group-list) :is(span, small, i):not(a *),
+html[data-hanyang-dark] table :is(td div, td span, th span),
+html[data-hanyang-dark] .ui-tabs-panel label,
+html[data-hanyang-dark] :is(.comments, .submission-details-comments) :is(.author_name, .posted_at),
+html[data-hanyang-dark] :is(.comments, .submission-details-comments) .comment_list .comment > div:last-child,
+html[data-hanyang-dark] .submission-details-header__time,
+html[data-hanyang-dark]:where([data-hanyang-frame]) :is(.badge, .label, .text-muted, .text-secondary) {
   color: var(--hy-muted) !important;
-}
-/* Canvas text components used for headings and labels. */
-html[data-hanyang-dark] span[class~="fCrpb_bGBk"]:not(a span):not(button span) {
-  color: var(--hy-text) !important;
 }
 
 html[data-hanyang-dark] .ic-DashboardCard,
@@ -143,15 +216,24 @@ html[data-hanyang-dark] .discussion_entry,
 html[data-hanyang-dark] .stream_header,
 html[data-hanyang-dark] .item-group-condensed,
 html[data-hanyang-dark] .ig-row,
-html[data-hanyang-dark] .ic-Table-of-Contents__entry {
+html[data-hanyang-dark] hr,
+html[data-hanyang-dark] .ic-Dashboard-header__layout,
+html[data-hanyang-dark] .ic-Action-header,
+html[data-hanyang-dark] .ic-Table-of-Contents__entry,
+html[data-hanyang-dark] :is(
+  #discussion-managebar, #discussion_container, #discussion_topic,
+  #discussion_topic > .entry-content, #discussion_topic .discussion-section,
+  #discussion_topic .discussion-fyi, #discussion-toolbar,
+  #discussion_subentries, #filterResults
+),
+html[data-hanyang-dark] .question .answer,
+html[data-hanyang-dark] :is(.ic-avatar, .avatar) {
   border-color: var(--hy-border) !important;
 }
 
-html[data-hanyang-dark] .ic-DashboardCard,
 html[data-hanyang-dark] .panel,
 html[data-hanyang-dark] .discussion_entry,
 html[data-hanyang-dark] .stream_header,
-html[data-hanyang-dark] .item-group-container,
 html[data-hanyang-dark] .ig-row,
 html[data-hanyang-dark] .ic-Table-of-Contents__entry,
 html[data-hanyang-dark] .planner-event {
@@ -164,77 +246,74 @@ html[data-hanyang-dark] #dashboard-planner :is(
   .PlannerApp, .planner-day, .planner-grouping, .Grouping-styles__hero,
   .Grouping-styles__overlay, .Grouping-styles__items, .planner-item,
   .planner-completed-items
-) {
-  background: var(--hy-bg) !important;
-}
-html[data-hanyang-dark] #dashboard-planner :is(
-  .planner-day h2, .planner-day h2 div, .PlannerItem-styles__type,
-  .PlannerItem-styles__title, .PlannerItem-styles__secondary,
-  .PlannerItem-styles__due, .PlannerItem-styles__metrics
-) {
-  color: var(--hy-text) !important;
-}
-html[data-hanyang-dark] #dashboard-planner :is(
-  .planner-day h2, .PlannerItem-styles__type, .PlannerItem-styles__title,
-  .PlannerItem-styles__secondary, .PlannerItem-styles__due, .PlannerItem-styles__metrics
-) span:not(a span):not([role="img"] span) {
-  color: var(--hy-text) !important;
-}
-html[data-hanyang-dark] #dashboard-planner .PlannerApp > div > span > button {
-  background: var(--hy-surface-raised) !important;
-  color: var(--hy-text) !important;
-  border-color: var(--hy-border) !important;
-}
-html[data-hanyang-dark] #dashboard-planner .Grouping-styles__title {
-  background: transparent !important;
-}
-html[data-hanyang-dark] #dashboard-planner .Grouping-styles__title::after {
-  background-color: color-mix(in srgb, var(--eOFoE-titleColor, #67afe8) 70%, white) !important;
-  border-color: color-mix(in srgb, var(--eOFoE-titleColor, #67afe8) 70%, white) !important;
-}
-html[data-hanyang-dark] #dashboard-planner .planner-day > div > span {
-  color: var(--hy-muted) !important;
-  background: transparent !important;
-}
-html[data-hanyang-dark] #dashboard-planner .Grouping-styles__items {
-  border-color: color-mix(in srgb, var(--eOFoE-titleColor, #67afe8) 70%, white) !important;
-}
-html[data-hanyang-dark] #dashboard-planner .PlannerItem-styles__completed input:not(:checked) + label [class~="yyQPt_cSXm"] {
-  background: #282828 !important;
-}
+),
 html[data-hanyang-dark] #dashboard-planner-header,
 html[data-hanyang-dark] #dashboard-planner-header .PlannerHeader {
   background: var(--hy-bg) !important;
 }
-html[data-hanyang-dark] #dashboard-planner-header button {
-  background: #282828 !important;
+
+html[data-hanyang-dark] #dashboard-planner .PlannerApp > div > span > button,
+html[data-hanyang-dark] .question .header,
+html[data-hanyang-dark] .module-sequence-footer a,
+html[data-hanyang-dark] .module-sequence-footer button {
+  background: var(--hy-surface-raised) !important;
   color: var(--hy-text) !important;
   border-color: var(--hy-border) !important;
 }
-html[data-hanyang-dark] #dashboard-planner-header button svg {
-  color: var(--hy-text) !important;
-  fill: currentColor !important;
+
+html[data-hanyang-dark] #dashboard-planner .Grouping-styles__title,
+html[data-hanyang-dark][data-hanyang-login] #bottom .box {
+  background: transparent !important;
 }
 
-/* Planner grades dialog, including its dynamically generated content. */
-html[data-hanyang-dark] [role="dialog"]:has(.GradesDisplay-styles__course),
-html[data-hanyang-dark] [role="dialog"]:has(.GradesDisplay-styles__course) div {
-  background: var(--hy-bg) !important;
-  color: var(--hy-text) !important;
+html[data-hanyang-dark] #dashboard-planner .Grouping-styles__title::after {
+  background-color: color-mix(in srgb, var(--eOFoE-titleColor, #67afe8) 70%, white) !important;
+  border-color: color-mix(in srgb, var(--eOFoE-titleColor, #67afe8) 70%, white) !important;
 }
-html[data-hanyang-dark] [role="dialog"]:has(.GradesDisplay-styles__course) :is(h2, span):not(a span) {
-  color: var(--hy-text) !important;
+
+html[data-hanyang-dark] #dashboard-planner .planner-day > div > span {
+  color: var(--hy-muted) !important;
+  background: transparent !important;
 }
+
+html[data-hanyang-dark] #dashboard-planner .Grouping-styles__items {
+  border-color: color-mix(in srgb, var(--eOFoE-titleColor, #67afe8) 70%, white) !important;
+}
+
+html[data-hanyang-dark] #dashboard-planner .PlannerItem-styles__completed input:not(:checked) + label .yyQPt_cSXm {
+  background: var(--hy-control) !important;
+}
+
+html[data-hanyang-dark] #dashboard-planner-header button,
+html[data-hanyang-dark] .ig-header,
+html[data-hanyang-dark][data-hanyang-frame] :is(
+  summary, button, [role="button"]
+),
+html[data-hanyang-dark] :is(
+  .al-dropdown__container .al-trigger, .al-options, .al-options li, .al-options a,
+  .ui-menu, .ui-menu li, .ui-menu a, [role="menu"], [role="menuitem"]
+),
+html[data-hanyang-dark] span[data-fs-exclude="true"][role="img"]:has(> img:not([src]), > img[src=""]):has(> span[aria-hidden="true"]) {
+  background: var(--hy-control) !important;
+  color: var(--hy-text) !important;
+  border-color: var(--hy-border) !important;
+}
+
 html[data-hanyang-dark] [role="dialog"]:has(.GradesDisplay-styles__course) a,
-html[data-hanyang-dark] [role="dialog"]:has(.GradesDisplay-styles__course) a span {
+html[data-hanyang-dark] [role="dialog"]:has(.GradesDisplay-styles__course) a span,
+html[data-hanyang-dark] #breadcrumbs,
+html[data-hanyang-dark] #breadcrumbs :where(*) {
   background: transparent !important;
   color: var(--hy-link) !important;
 }
+
 html[data-hanyang-dark] [role="dialog"]:has(.GradesDisplay-styles__course) button {
   background: transparent !important;
   color: var(--hy-text) !important;
 }
-html[data-hanyang-dark] [role="dialog"]:has(.GradesDisplay-styles__course) button svg {
+
+html[data-hanyang-dark] [role="dialog"]:has(.GradesDisplay-styles__course) button svg,
+html[data-hanyang-dark] [role="menu"] :is([role="menuitemradio"], [role="menuitemcheckbox"]) svg {
   fill: currentColor !important;
 }
 
@@ -245,39 +324,22 @@ html[data-hanyang-dark] .ui-dialog,
 html[data-hanyang-dark] .ui-dialog-content,
 html[data-hanyang-dark] .ui-dialog-titlebar,
 html[data-hanyang-dark] .ReactModal__Content,
-html[data-hanyang-dark] .ReactModal__Content > div:not([style*="background"]),
+html[data-hanyang-dark] .ReactModal__Content > div,
 html[data-hanyang-dark] .ic-Modal__content,
-html[data-hanyang-dark] .ic-Modal__content > div:not([style*="background"]),
+html[data-hanyang-dark] .ic-Modal__content > div,
 html[data-hanyang-dark] .flashalert-message,
 html[data-hanyang-dark] .select2-container .select2-choice,
 html[data-hanyang-dark] .select2-drop,
-html[data-hanyang-dark] .select2-results {
+html[data-hanyang-dark] .select2-results,
+html[data-hanyang-dark] :is(.Button, .btn, .ui-button):not(:where(.Button--primary, .btn-primary, .btn-success, .btn-danger, .btn-warning, .ic-DashboardCard *, .ic-app-header *)),
+html[data-hanyang-dark] .ic-app a.btn:not(:where(.btn-primary, .btn-success, .btn-danger, .btn-warning, .ic-DashboardCard *, .ic-app-header *)) {
   background-color: var(--hy-surface-raised) !important;
   color: var(--hy-text) !important;
   border-color: var(--hy-border) !important;
 }
 
-html[data-hanyang-dark] input::placeholder,
-html[data-hanyang-dark] textarea::placeholder {
-  color: var(--hy-muted) !important;
-}
-
-html[data-hanyang-dark] table,
-html[data-hanyang-dark] th,
-html[data-hanyang-dark] td,
-html[data-hanyang-dark] .ic-Table,
-html[data-hanyang-dark] .ic-Table th,
-html[data-hanyang-dark] .ic-Table td,
-html[data-hanyang-dark] .list-view a,
-html[data-hanyang-dark] .ic-list a {
+html[data-hanyang-dark] :is(.ic-Table, .list-view a, .ic-list a) {
   color: var(--hy-text) !important;
-  border-color: var(--hy-border) !important;
-}
-
-html[data-hanyang-dark] hr,
-html[data-hanyang-dark] .ic-Dashboard-header__layout,
-html[data-hanyang-dark] .ic-Action-header,
-html[data-hanyang-dark] .ic-Table-of-Contents__entry {
   border-color: var(--hy-border) !important;
 }
 
@@ -294,15 +356,19 @@ html[data-hanyang-dark] .btn-primary {
   color: #f4f9fd !important;
 }
 
-/* Canvas uses buttons, links, and labels for the same button components. */
-html[data-hanyang-dark] :is(.Button, .btn, .ui-button):not(:where(.Button--primary, .btn-primary, .btn-success, .btn-danger, .btn-warning, .ic-DashboardCard *, .ic-app-header *)),
-html[data-hanyang-dark] .ic-app a.btn:not(:where(.btn-primary, .btn-success, .btn-danger, .btn-warning, .ic-DashboardCard *, .ic-app-header *)) {
-  background-color: var(--hy-surface-raised) !important;
-  color: var(--hy-text) !important;
-  border-color: var(--hy-border) !important;
-}
-html[data-hanyang-dark] .ui-button .ui-button-text {
-  color: inherit !important;
+html[data-hanyang-dark] a,
+html[data-hanyang-dark] .eHiXd_bGBk,
+html[data-hanyang-dark] .eHiXd_bGBk *,
+html[data-hanyang-dark] .ic-DashboardCard__link *,
+html[data-hanyang-dark] .ic-DashboardCard__header-title,
+html[data-hanyang-dark] .ic-DashboardCard__course-title,
+html[data-hanyang-dark] .ic-DashboardCard__header-subtitle,
+html[data-hanyang-dark] .ic-DashboardCard__header-term,
+html[data-hanyang-dark] a .cjUyb_fpfC,
+html[data-hanyang-dark][data-hanyang-frame] :is(
+  .text-primary, .text-info, .badge-primary, .badge-info, .label-primary, .label-info
+) {
+  color: var(--hy-link) !important;
 }
 
 html[data-hanyang-dark] ::selection {
@@ -311,172 +377,135 @@ html[data-hanyang-dark] ::selection {
 }
 
 html[data-hanyang-dark] ::-webkit-scrollbar-track { background: var(--hy-bg); }
+
 html[data-hanyang-dark] ::-webkit-scrollbar-thumb { background: #465361; border-radius: 8px; }
+
+/* Replace only the animated input background; keep field colors untouched. */
+html[data-hanyang-dark] input.loading {
+  filter: none !important;
+  background-image: url("data:image/gif;base64,R0lGODlhEAAQAPMAABISEoKCglFRUaOjo46OjhsbGzk5OZiYmGRkZCYmJkRERAUFBXh4eFpaWm9vbwAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQJCgAAACwAAAAAEAAQAAAETBDISau9dYXBh2zCYmmddAxEkRElYLCEOAnoNi2sQG2GRhmDAIWDIU6MGSSAR0G4ghRa7IjIUXAog6QzpRRYhy0nILsKGuJxGcNuTyIAIfkECQoADAAsAgAAAAwAEAAABFWQyXKUvJiREVJmi3AMZIEVGzkgIABuhDIcwBIQ4YAzgfAOgsDAICEWOaQPSDVYKElC48Jo4Ah0zuBPsCCwACMFzOliIJgE06WgOnA/CSFBeVEc1IwIACH5BAkKAA0ALAIAAAAMABAAAARTsMnZAKO4qWHoEsEwHOMiFYSoikKzpESXiEcnDITZ3IgedhJBwWW4DTKSFXLBMpgKLYlhEJAsEIPoK9swkAaJhQFmMq5wQxfpGxDopAMFcsIAICMAIfkECQoAAAAsAgABAA0ADQAABEYQyEnBWnKJMEYQV5AABdGdA8Eli0kYkmF2iZBiGUc3BzzptIpQkigWcRUUgmI4NACn5aQ1EEA7r4vsBnXMUISCZKnRfZARACH5BAkKAAwALAAAAgAQAAwAAARUkEm2RBgjiDU7IFg4EEU3IYTBGSDBTSXVLaDAlMmAACajDAfCgXEBbiSGIkbxCwUME8EBE2AEp4oeADFI3BiC0Uuy4MTILdWCFRjDQKIRr1cpatwRACH5BAUKAA0ALAAAAgAQAAwAAARTsMkpxghizbmEaoZlEcVmHMOxaCAxECwjDsi2uIIEKKhVTqHAxpIQ5IYDJEtiTFg2gYFhUxAdFADma9lAzBiS28ugWaEO00nBJZoaMpuwIDo4biIAOw==") !important;
+}
 
 /* Invert loading indicators without inverting their surrounding content. */
 html[data-hanyang-dark] :is(.spinner, .loading-spinner, .loading-indicator, .icon-loading,
-  img[src*="spinner" i], img[src*="loading" i], .mejs-overlay-loading span
+  .loadingIndicator, .paginatedLoadingIndicator, .eHQDY_cJVF,
+  img[src*="spinner" i], img[src*="loading" i], img[src*="ajax-loader" i],
+  img[src*="ajax-reload" i], .mejs-overlay-loading span
 ):not(:has(:is(.spinner, .loading-spinner, .loading-indicator, .icon-loading,
-  img[src*="spinner" i], img[src*="loading" i]))) {
+  .loadingIndicator, .paginatedLoadingIndicator, .eHQDY_cJVF,
+  img[src*="spinner" i], img[src*="loading" i], img[src*="ajax-loader" i],
+  img[src*="ajax-reload" i], .mejs-overlay-loading span))),
+html[data-hanyang-dark][data-hanyang-frame] .xnmb-module_item-icon,
+html[data-hanyang-dark][data-hanyang-frame] #root i {
   filter: invert(1) hue-rotate(180deg) !important;
 }
 
-/* Course labels can carry inline course colors that are too dark on black. */
-html[data-hanyang-dark] .ic-DashboardCard__link *,
-html[data-hanyang-dark] .ic-DashboardCard__header-title,
-html[data-hanyang-dark] .ic-DashboardCard__course-title,
-html[data-hanyang-dark] .ic-DashboardCard__header-subtitle,
-html[data-hanyang-dark] .ic-DashboardCard__header-term {
-  color: var(--hy-link) !important;
-}
 html[data-hanyang-dark] .ic-DashboardCard__link .ic-DashboardCard__header-title,
 html[data-hanyang-dark] .ic-DashboardCard__link .ic-DashboardCard__header-title span {
   color: #fff !important;
 }
-html[data-hanyang-dark] #right-side .context,
-html[data-hanyang-dark] #right-side .details,
-html[data-hanyang-dark] #right-side .muted,
-html[data-hanyang-dark] #right-side span,
-html[data-hanyang-dark] #right-side b,
-html[data-hanyang-dark] #right-side strong {
-  color: var(--hy-muted) !important;
+
+/* Collapsed navigation labels and their arrows share a dark gray surface. */
+html[data-hanyang-dark] body:not(.primary-nav-expanded) .menu-item__text,
+html[data-hanyang-dark] #nav-tray-portal button,
+html[data-hanyang-dark] :is(.ic-avatar, .avatar, .avatar-initials, .ic-avatar__initials):not(:has(img)):not([style*="url(" i]) {
+  background-color: var(--hy-control) !important;
+  color: var(--hy-text) !important;
+}
+
+html[data-hanyang-dark] body:not(.primary-nav-expanded) .menu-item__text::after {
+  border-right-color: var(--hy-control) !important;
 }
 
 /* Keep the selected global navigation item distinct on the dark sidebar. */
 html[data-hanyang-dark] .ic-app-header__menu-list-item--active :is(a, button),
 html[data-hanyang-dark] .ic-app-header a[aria-current="page"] {
-  background-color: #444444 !important;
+  background-color: var(--hy-selected) !important;
 }
-html[data-hanyang-dark] .ic-app-header__menu-list-item--active a,
-html[data-hanyang-dark] .ic-app-header__menu-list-item--active a *,
-html[data-hanyang-dark] .ic-app-header__menu-list-item--active button,
-html[data-hanyang-dark] .ic-app-header__menu-list-item--active button *,
-html[data-hanyang-dark] .ic-app-header a[aria-current="page"],
-html[data-hanyang-dark] .ic-app-header a[aria-current="page"] * {
+
+html[data-hanyang-dark] :is(
+  .ic-app-header__menu-list-item--active :is(a, button),
+  .ic-app-header a[aria-current="page"]
+),
+html[data-hanyang-dark] :is(
+  .ic-app-header__menu-list-item--active :is(a, button),
+  .ic-app-header a[aria-current="page"]
+) * {
   color: #fff !important;
   fill: currentColor !important;
 }
 
-/* Canvas link-colored text components may override their parent link color. */
-html[data-hanyang-dark] a .cjUyb_fpfC {
-  color: var(--hy-link) !important;
-}
-
 /* Inbox selection controls use a custom checkbox with a white surface. */
 html[data-hanyang-dark] .select-checkbox input[type="checkbox"]:not(:checked) + label span[aria-hidden="true"] {
-  background-color: #282828 !important;
+  background-color: var(--hy-control) !important;
   border-color: #a0a0a0 !important;
 }
 
-/* Canvas segmented radio controls provide their own dark text color. */
-html[data-hanyang-dark] input[type="radio"] + label .fNHEA_blJt {
-  color: var(--hy-text) !important;
+/* Theme the shared radio component, including segmented selection and focus. */
+html[data-hanyang-dark] .fNHEA_bGBk {
+  --fNHEA-labelColor: var(--hy-text) !important;
+  --fNHEA-background: var(--hy-surface-raised) !important;
+  --fNHEA-borderColor: var(--hy-border) !important;
+  --fNHEA-hoverBorderColor: var(--hy-link) !important;
+  --fNHEA-toggleBackgroundOff: var(--hy-surface-raised) !important;
+  --fNHEA-toggleHandleText: var(--hy-text) !important;
+  --fNHEA-focusBorderColor: var(--hy-link) !important;
+  --fNHEA-toggleShadow: inset 0 0 0 1px var(--hy-border) !important;
 }
 
-html[data-hanyang-dark] .ic-DashboardCard,
-html[data-hanyang-dark] .ic-DashboardCard__details,
-html[data-hanyang-dark] .ic-DashboardCard__header_content,
-html[data-hanyang-dark] .ic-DashboardCard__footer {
-  background: #282828 !important;
-}
-html[data-hanyang-dark] .ic-DashboardCard,
-html[data-hanyang-dark] .ic-DashboardCard__details,
-html[data-hanyang-dark] .ic-DashboardCard__header_content,
-html[data-hanyang-dark] .ic-DashboardCard__link,
-html[data-hanyang-dark] .ic-DashboardCard__action-container,
-html[data-hanyang-dark] .ic-DashboardCard__action-layout,
-html[data-hanyang-dark] .ic-DashboardCard__footer {
-  background: #1c1c1c !important;
-}
-
-html[data-hanyang-dark] #breadcrumbs,
-html[data-hanyang-dark] #breadcrumbs .ellipsible,
-html[data-hanyang-dark] #breadcrumbs a,
-html[data-hanyang-dark] #breadcrumbs span {
-  background: transparent !important;
-  color: var(--hy-link) !important;
+html[data-hanyang-dark] :is(
+  .ic-DashboardCard, .ic-DashboardCard__details, .ic-DashboardCard__header_content,
+  .ic-DashboardCard__link, .ic-DashboardCard__action-container,
+  .ic-DashboardCard__action-layout, .ic-DashboardCard__footer
+) {
+  background: var(--hy-card) !important;
 }
 
 html[data-hanyang-dark] a {
   text-decoration: none !important;
 }
+
 html[data-hanyang-dark] a:hover,
 html[data-hanyang-dark] a:focus-visible {
   text-decoration: underline !important;
 }
+
 /* Canvas list and navigation links can retain a light hover background. */
 html[data-hanyang-dark] :is(#content, #right-side, .list-view, .ic-list) a:not(:where(
   .Button, .btn, .ui-button, .ic-DashboardCard *, .ic-app-header *,
   [role="menuitem"], .al-options *, .ui-menu *
 )):is(:hover, :focus-visible) {
-  background: #282828 !important;
+  background: var(--hy-control) !important;
   color: var(--hy-link) !important;
 }
 
-/* LearningX tools embedded in course pages use their own document. */
-html[data-hanyang-dark][data-hanyang-frame],
-html[data-hanyang-dark][data-hanyang-frame] :where(
-  body, #root, main, section, article, div, header, footer, ul, li,
-  table, tr, th, td
-) {
-  background-color: var(--hy-bg) !important;
-  color: var(--hy-text) !important;
-  border-color: #41464b !important;
-}
-html[data-hanyang-dark][data-hanyang-frame] a { color: #a9d7fa !important; }
 html[data-hanyang-dark][data-hanyang-frame] input,
 html[data-hanyang-dark][data-hanyang-frame] textarea,
 html[data-hanyang-dark][data-hanyang-frame] select {
-  background-color: #282828 !important;
-  color: #f0f2f4 !important;
+  background-color: var(--hy-control) !important;
+  color: var(--hy-text) !important;
   border-color: #555 !important;
 }
 
-html[data-hanyang-dark] .header-bar,
-html[data-hanyang-dark] .ig-header {
-  background: #282828 !important;
-  color: var(--hy-text) !important;
-  border-color: var(--hy-border) !important;
-}
-html[data-hanyang-dark] .headerBar {
+html[data-hanyang-dark] :is(.header-bar, .headerBar),
+html[data-hanyang-dark] :is(table, tr, th, td, .ui-tabs-panel, .ui-tabs .ui-tabs-nav li.ui-tabs-active),
+html[data-hanyang-dark] :where(
+  .submission-details-header, .submission-details-container,
+  .submission-details-frame, .submission-details-comments,
+  .submission-details-comments > div, .comments, #rubric_holder, .react-rubric .rating-tier
+),
+html[data-hanyang-dark] :is(.quiz-submission, .question),
+html[data-hanyang-dark][data-hanyang-login] :is(body, #wrap, #header, #container, #bottom, .box, .login, .login_con) {
   background: var(--hy-bg) !important;
   color: var(--hy-text) !important;
   border-color: var(--hy-border) !important;
 }
-/* Announcement and discussion dividers use several separate Canvas containers. */
-html[data-hanyang-dark] :is(
-  #discussion-managebar, #discussion_container, #discussion_topic,
-  #discussion_topic > .entry-content, #discussion_topic .discussion-section,
-  #discussion_topic .discussion-fyi, #discussion-toolbar,
-  #discussion_subentries, #filterResults
-) {
-  border-color: var(--hy-border) !important;
-}
-/* Group rosters use separate elements for counts, subtitles, and members. */
-html[data-hanyang-dark] :is(.student-group-header, .student-group-list) :is(span, small, i):not(a *) {
-  color: var(--hy-muted) !important;
-}
-html[data-hanyang-dark] .ig-header button,
-html[data-hanyang-dark] .ig-header h2,
-html[data-hanyang-dark] .header-bar button,
-html[data-hanyang-dark] .headerBar button {
-  color: var(--hy-text) !important;
+
+html[data-hanyang-dark] .react-rubric .rating-tier.selected {
+  background: #20394b !important;
 }
 
-/* Tables and tab panels share the page background throughout Canvas. */
-html[data-hanyang-dark] :is(table, tr, th, td, .ui-tabs-panel, .ui-tabs .ui-tabs-nav li.ui-tabs-active) {
-  background: var(--hy-bg) !important;
-  color: var(--hy-text) !important;
-  border-color: var(--hy-border) !important;
-}
-html[data-hanyang-dark] table td div,
-html[data-hanyang-dark] table td span,
-html[data-hanyang-dark] table th span,
-html[data-hanyang-dark] .ui-tabs-panel label {
-  color: var(--hy-muted) !important;
-}
-
-/* LMS Helper assigns status colors directly to each table cell. */
+/* Helper encodes distinct statuses in inline cell colors, not status classes. */
 html[data-hanyang-dark] #rn-table td[style*="background-color: rgb(195, 253, 184)"] {
   background: #203d29 !important;
   color: var(--hy-text) !important;
@@ -486,174 +515,113 @@ html[data-hanyang-dark] #rn-table td[style*="background-color: rgb(255, 204, 203
   color: var(--hy-text) !important;
 }
 
+/* Shared status classes keep their meaning on every LMS page. */
+html[data-hanyang-dark] :is(.text-success, .badge-success, .label-success),
+html[data-hanyang-dark] :is(.text-success, .badge-success, .label-success) :where(*) {
+  color: #a9dfb5 !important;
+}
+
+html[data-hanyang-dark] :is(.text-danger, .text-error, .badge-danger, .label-danger),
+html[data-hanyang-dark] :is(.text-danger, .text-error, .badge-danger, .label-danger) :where(*) {
+  color: #ffb4b4 !important;
+}
+
+html[data-hanyang-dark] :is(.text-warning, .badge-warning, .label-warning),
+html[data-hanyang-dark] :is(.text-warning, .badge-warning, .label-warning) :where(*) {
+  color: #f3d58a !important;
+}
+
+html[data-hanyang-dark] :is(.badge-primary, .badge-info, .label-primary, .label-info) {
+  background-color: #20394b !important;
+  color: var(--hy-link) !important;
+}
+
+html[data-hanyang-dark] :is(.badge-success, .label-success) {
+  background-color: #203d29 !important;
+}
+html[data-hanyang-dark] :is(.badge-danger, .label-danger) {
+  background-color: #4b2426 !important;
+}
+html[data-hanyang-dark] :is(.badge-warning, .label-warning) {
+  background-color: #483d20 !important;
+}
+
 /* The syllabus is an embedded portal document from a separate origin. */
 html[data-hanyang-dark] iframe[src^="https://portal.hanyang.ac.kr/"] {
   filter: invert(0.92) hue-rotate(180deg) brightness(1.35);
   background: #ebebeb;
 }
+
 html[data-hanyang-dark] #right-side .mini_calendar,
-html[data-hanyang-dark] #right-side .mini_calendar * {
+html[data-hanyang-dark] #right-side .mini_calendar *,
+html[data-hanyang-dark] .fc :is(.fc-view-container, .fc-toolbar) {
   background-color: var(--hy-bg) !important;
 }
-html[data-hanyang-dark] #minical,
-html[data-hanyang-dark] #minical .fc-body,
-html[data-hanyang-dark] #context-list-holder {
-  background: var(--hy-bg) !important;
-  color: var(--hy-text) !important;
-}
-html[data-hanyang-dark] #context-list-holder label,
-html[data-hanyang-dark] #context-list-holder span {
-  color: var(--hy-text) !important;
-}
+
 /* Common raised surfaces used by Canvas message and notification components. */
 html[data-hanyang-dark] :is(.messages, .messages > li, .ac-input-box,
-  .ic-notification__content, .ic-notification__message) {
-  background-color: #202020 !important;
-  color: var(--hy-text) !important;
-  border-color: var(--hy-border) !important;
-}
-html[data-hanyang-dark] .messages > li span,
-html[data-hanyang-dark] .messages > li div {
-  color: var(--hy-text) !important;
-}
-
-/* Headings and controls in the embedded global tools. */
-html[data-hanyang-dark][data-hanyang-frame] h1,
-html[data-hanyang-dark][data-hanyang-frame] h2,
-html[data-hanyang-dark][data-hanyang-frame] h3,
-html[data-hanyang-dark][data-hanyang-frame] h4,
-html[data-hanyang-dark][data-hanyang-frame] h5,
-html[data-hanyang-dark][data-hanyang-frame] h6,
-html[data-hanyang-dark][data-hanyang-frame] p,
-html[data-hanyang-dark][data-hanyang-frame] .text-muted {
-  color: var(--hy-text) !important;
-}
-html[data-hanyang-dark][data-hanyang-frame] button {
-  background-color: #282828 !important;
+  .ic-notification__content, .ic-notification__message),
+html[data-hanyang-dark] #nav-tray-portal :is(.fLzZc_bGBk, div, section),
+html[data-hanyang-dark] .discussions-container__wrapper,
+html[data-hanyang-dark] .discussions-container__wrapper :where(div, span, button) {
+  background-color: var(--hy-overlay) !important;
   color: var(--hy-text) !important;
   border-color: var(--hy-border) !important;
 }
 
-/* LearningX components often assign dark colors directly to text spans. */
-html[data-hanyang-dark][data-hanyang-frame] span:not(:where(
-  a *, button *, [role="button"] *, [role="img"], [role="img"] *,
-  [class*="icon" i], [class*="icon" i] *,
-  .text-primary, .text-info, .badge-primary, .badge-info, .label-primary, .label-info,
-  [style*="color:" i], [style*="color :" i]
-)) {
-  color: var(--hy-text) !important;
-}
-
-/* Brighten muted status text without replacing other semantic colors. */
-html[data-hanyang-dark][data-hanyang-frame] :is(.badge, .label, .text-muted, .text-secondary) {
-  color: var(--hy-muted) !important;
-}
 /* LearningX's non-attendance labels can appear in different module items. */
-html[data-hanyang-dark][data-hanyang-frame] [class*="xnmb-module_item-meta_data-not_attendance"] {
+html[data-hanyang-dark][data-hanyang-frame] .xnmb-module_item-meta_data-not_attendance {
   color: var(--hy-muted) !important;
   border-color: var(--hy-muted) !important;
 }
-html[data-hanyang-dark][data-hanyang-frame] [class~="xnmb-module_item-meta_data-attendance_status"] {
-  color: #111 !important;
-}
-html[data-hanyang-dark][data-hanyang-frame] [class~="xnmb-module_item-icon"],
-html[data-hanyang-dark][data-hanyang-frame] #root i {
-  filter: invert(1) hue-rotate(180deg) !important;
-}
-html[data-hanyang-dark][data-hanyang-frame] :is(
-  .text-primary, .text-info, .badge-primary, .badge-info, .label-primary, .label-info,
-  [style*="color: #007bff" i], [style*="color:#007bff" i],
-  [style*="color: rgb(0, 123, 255)" i], [style*="color:rgb(0, 123, 255)" i]
-) {
-  color: var(--hy-link) !important;
-}
 
-/* Week headers use disclosure controls in both expanded and collapsed states. */
-html[data-hanyang-dark][data-hanyang-frame] :is(
-  summary, button[aria-expanded], [role="button"][aria-expanded],
-  button[data-toggle="collapse"], [role="button"][data-toggle="collapse"],
-  button[data-bs-toggle="collapse"], [role="button"][data-bs-toggle="collapse"]
-) {
-  background: var(--hy-bg) !important;
-  color: var(--hy-text) !important;
-}
-html[data-hanyang-dark][data-hanyang-frame] :is(
-  summary, button[aria-expanded], [role="button"][aria-expanded],
-  button[data-toggle="collapse"], [role="button"][data-toggle="collapse"],
-  button[data-bs-toggle="collapse"], [role="button"][data-bs-toggle="collapse"]
-) :is(i, svg, [class*="icon"], [class*="Icon"]) {
-  color: var(--hy-text) !important;
-  fill: currentColor !important;
-}
-html[data-hanyang-dark][data-hanyang-frame] summary::marker {
+html[data-hanyang-dark][data-hanyang-frame] .xnmb-module_item-meta_data-attendance_status {
+  background-color: var(--hy-surface-raised) !important;
   color: var(--hy-text) !important;
 }
 
-/* Global navigation drawers for groups, courses, and account. */
-html[data-hanyang-dark] #nav-tray-portal [role="dialog"],
-html[data-hanyang-dark] #nav-tray-portal [role="dialog"] div,
-html[data-hanyang-dark] #nav-tray-portal [role="dialog"] section {
-  background-color: #202020 !important;
-  color: var(--hy-text) !important;
-  border-color: var(--hy-border) !important;
+html[data-hanyang-dark] #nav-tray-portal button > span {
+  background-color: inherit !important;
+  color: inherit !important;
 }
-html[data-hanyang-dark] #nav-tray-portal [role="dialog"] button {
-  background-color: #282828 !important;
-  color: var(--hy-text) !important;
-}
-html[data-hanyang-dark] #nav-tray-portal [role="dialog"] button svg,
-html[data-hanyang-dark] #nav-tray-portal [role="dialog"] button svg * {
+
+html[data-hanyang-dark] #nav-tray-portal button svg,
+html[data-hanyang-dark] #nav-tray-portal button svg * {
   fill: #f0f2f4 !important;
 }
-html[data-hanyang-dark] #nav-tray-portal [role="dialog"] label,
-html[data-hanyang-dark] #nav-tray-portal [role="dialog"] label span {
-  color: var(--hy-text) !important;
-}
 
-/* Match the full calendar grid and heading to the page background. */
-html[data-hanyang-dark] .fc .fc-view-container,
-html[data-hanyang-dark] .fc .fc-toolbar {
-  background-color: var(--hy-bg) !important;
-}
 html[data-hanyang-dark] #calendar_header,
 html[data-hanyang-dark] .agenda-wrapper,
-html[data-hanyang-dark] .agenda-wrapper div,
-html[data-hanyang-dark] .agenda-wrapper h3 {
+html[data-hanyang-dark] .agenda-wrapper :is(div, h3) {
   background-color: var(--hy-bg) !important;
   border-color: var(--hy-border) !important;
 }
+
 html[data-hanyang-dark] .event-details,
-html[data-hanyang-dark] .event-details div {
+html[data-hanyang-dark] .event-details :where(div) {
   background-color: var(--hy-bg) !important;
   color: var(--hy-text) !important;
   border-color: var(--hy-border) !important;
 }
-html[data-hanyang-dark] #calendar_header .header-bar {
-  background-color: var(--hy-bg) !important;
-}
+
 html[data-hanyang-dark] .agenda-wrapper a {
   filter: brightness(1.7);
 }
-html[data-hanyang-dark] .discussions-container__wrapper,
-html[data-hanyang-dark] .discussions-container__wrapper div,
-html[data-hanyang-dark] .discussions-container__wrapper span,
-html[data-hanyang-dark] .discussions-container__wrapper button {
-  background-color: #202020 !important;
-  color: var(--hy-text) !important;
-  border-color: var(--hy-border) !important;
-}
+
 html[data-hanyang-dark] body.discussions #content [class*="discussions-v2__wrapper"] {
-  background-color: #202020 !important;
+  background-color: var(--hy-overlay) !important;
 }
 
 /* Use the LMS's own marks on the dark navigation and dashboard. */
 html[data-hanyang-dark] .ic-app-header__logomark-container {
   background: #141414 !important;
 }
+
 html[data-hanyang-dark] .ic-app-header__logomark {
   position: relative;
   background: transparent !important;
 }
+
 html[data-hanyang-dark] .ic-app-header__logomark::before {
   content: "";
   position: absolute;
@@ -662,94 +630,42 @@ html[data-hanyang-dark] .ic-app-header__logomark::before {
   -webkit-mask: var(--hy-symbol-url) center / 44px 44px no-repeat;
   mask: var(--hy-symbol-url) center / 44px 44px no-repeat;
 }
+
 html[data-hanyang-dark] .ic-sidebar-logo__image {
   filter: brightness(0) invert(1);
   transform: scale(1.4);
   transform-origin: center;
 }
 
-/* Keep the unread count legible inside the colored navigation badge. */
-html[data-hanyang-dark] .ic-app-header__menu-list-item--active .menu-item__badge,
-html[data-hanyang-dark] .ic-app-header__menu-list-item--active .menu-item__badge *,
-html[data-hanyang-dark] .ic-app-header a[aria-current="page"] .menu-item__badge,
-html[data-hanyang-dark] .ic-app-header a[aria-current="page"] .menu-item__badge * {
-  color: #fff !important;
+html[data-hanyang-dark] :is(.al-options a, .ui-menu a, [role="menuitem"]):is(:hover, :focus),
+html[data-hanyang-dark] [role="menu"] :is([role="menuitemradio"], [role="menuitemcheckbox"]):is(:hover, :focus-visible) {
+  background: var(--hy-hover) !important;
 }
 
-/* Canvas dropdowns share the same trigger and menu structure. */
-html[data-hanyang-dark] :is(
-  .al-dropdown__container .al-trigger, .al-options, .al-options li, .al-options a,
-  .ui-menu, .ui-menu li, .ui-menu a, [role="menu"], [role="menuitem"]
-) {
-  background: #282828 !important;
-  color: var(--hy-text) !important;
-  border-color: var(--hy-border) !important;
-}
-html[data-hanyang-dark] :is(.al-options a, .ui-menu a, [role="menuitem"]):is(:hover, :focus) {
-  background: #383838 !important;
-}
 /* InstUI menus also use radio and checkbox menu items. */
-html[data-hanyang-dark] [class~="dqmEK_caGd"]:has([role="menu"]) {
-  background: #282828 !important;
+html[data-hanyang-dark] .dqmEK_caGd:has([role="menu"]) {
+  background: var(--hy-control) !important;
   border-color: var(--hy-border) !important;
 }
+
 html[data-hanyang-dark] :is([role="menuitemradio"], [role="menuitemcheckbox"]) {
-  background: #282828 !important;
+  background: var(--hy-control) !important;
   color: var(--hy-text) !important;
 }
+
 html[data-hanyang-dark] [role="menu"] :is([role="none"], [role="presentation"], span) {
   background-color: transparent !important;
   color: var(--hy-text) !important;
 }
-html[data-hanyang-dark] [role="menu"] :is([role="menuitemradio"], [role="menuitemcheckbox"]):is(:hover, :focus-visible) {
-  background: #383838 !important;
-}
-html[data-hanyang-dark] [role="menu"] :is([role="menuitemradio"], [role="menuitemcheckbox"]) svg {
-  fill: currentColor !important;
-}
 
-/* Darken Canvas's default avatar while leaving uploaded photos unchanged. */
-html[data-hanyang-dark] :is(.ic-avatar, .avatar, .avatar-initials, .ic-avatar__initials):not(:has(img)):not([style*="url(" i]) {
-  background-color: #282828 !important;
-  color: var(--hy-text) !important;
-}
-html[data-hanyang-dark] :is(.ic-avatar, .avatar, .avatar-initials, .ic-avatar__initials):not(:has(img)):not([style*="url(" i]) :not(.screenreader-only) {
-  color: var(--hy-text) !important;
-}
-/* InstUI initials include an img element with no source alongside the text. */
-html[data-hanyang-dark] span[data-fs-exclude="true"][role="img"]:has(> img:not([src]), > img[src=""]):has(> span[aria-hidden="true"]) {
-  background: #282828 !important;
-  color: var(--hy-text) !important;
-  border-color: var(--hy-border) !important;
-}
-html[data-hanyang-dark] span[data-fs-exclude="true"][role="img"]:has(> img:not([src]), > img[src=""]) > span[aria-hidden="true"] {
-  color: var(--hy-text) !important;
-}
-html[data-hanyang-dark] :is(span[style*="/images/messages/avatar-"], a.avatar[style*="/images/messages/avatar-"], img[src*="/images/messages/avatar-"]) {
+html[data-hanyang-dark] :is(
+  span[style*="/images/messages/avatar-"], a.avatar[style*="/images/messages/avatar-"],
+  img[src*="/images/messages/avatar-"]
+) {
   filter: invert(0.8);
 }
-/* This LMS-provided announcement avatar is served as a regular thumbnail. */
-html[data-hanyang-dark] :is(.avatar, .ic-avatar, [role="img"][data-fs-exclude="true"])[style*="/images/thumbnails/10890511/"] {
-  position: relative;
-  background: #282828 !important;
-  color: var(--hy-text) !important;
-  border-color: var(--hy-border) !important;
-}
-html[data-hanyang-dark] :is(.avatar, .ic-avatar, [role="img"][data-fs-exclude="true"])[style*="/images/thumbnails/10890511/"] > img {
-  visibility: hidden !important;
-}
-html[data-hanyang-dark] :is(.avatar, .ic-avatar, [role="img"][data-fs-exclude="true"])[style*="/images/thumbnails/10890511/"]::after,
-html[data-hanyang-dark] .ic-app a.avatar[style*="/images/thumbnails/10890511/"]::after {
-  content: "공지";
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--hy-text) !important;
-  font-weight: 700;
-}
-html[data-hanyang-dark] span[style*="/images/messages/avatar-"] img[src*="/images/messages/avatar-"] {
+
+html[data-hanyang-dark] :is(span, a.avatar)[style*="/images/messages/avatar-"] img {
   filter: none;
 }
 
@@ -765,36 +681,24 @@ html[data-hanyang-dark] .module-sequence-padding {
   background: var(--hy-bg) !important;
   border-color: var(--hy-border) !important;
 }
-html[data-hanyang-dark] .module-sequence-footer a,
-html[data-hanyang-dark] .module-sequence-footer button,
-html[data-hanyang-dark] .module-sequence-footer :is(a, button):is(.Button, .btn):not(.Button--primary):not(.btn-primary):not([aria-label]):not(.ic-DashboardCard *) {
-  background: var(--hy-surface-raised) !important;
-  color: var(--hy-text) !important;
-  border-color: var(--hy-border) !important;
-}
 
 /* Hanyang authentication page, kept separate from the LMS layout. */
 html[data-hanyang-dark][data-hanyang-login] body,
 html[data-hanyang-dark][data-hanyang-login] body * {
   font-family: system-ui, sans-serif !important;
 }
-html[data-hanyang-dark][data-hanyang-login] :is(body, #wrap, #header, #container, #bottom, .box, .login, .login_con) {
-  background: var(--hy-bg) !important;
-  color: var(--hy-text) !important;
-  border-color: var(--hy-border) !important;
-}
+
 html[data-hanyang-dark][data-hanyang-login] #wrap {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
+
 html[data-hanyang-dark][data-hanyang-login] #bottom {
   margin-top: auto;
-  background: #1c1c1c !important;
+  background: var(--hy-card) !important;
 }
-html[data-hanyang-dark][data-hanyang-login] #bottom .box {
-  background: transparent !important;
-}
+
 html[data-hanyang-dark][data-hanyang-login] .login {
   border: 1px solid var(--hy-border) !important;
   box-sizing: border-box;
@@ -802,6 +706,7 @@ html[data-hanyang-dark][data-hanyang-login] .login {
   height: auto !important;
   min-height: 200px;
 }
+
 html[data-hanyang-dark][data-hanyang-login] .login_con {
   border: 0 !important;
   box-sizing: border-box;
@@ -809,17 +714,17 @@ html[data-hanyang-dark][data-hanyang-login] .login_con {
   width: 100% !important;
   display: flow-root;
 }
-html[data-hanyang-dark][data-hanyang-login] :is(h1, h2, p, label, dt, dd, address, #bottom span, .title, .title_txt, .copyright) {
-  color: var(--hy-text) !important;
-}
+
 html[data-hanyang-dark][data-hanyang-login] .logo img {
   filter: brightness(0) invert(1) !important;
 }
+
 html[data-hanyang-dark][data-hanyang-login] :is(input[type="text"], input[type="password"]) {
-  background: #282828 !important;
+  background: var(--hy-control) !important;
   color: var(--hy-text) !important;
   border-color: #555 !important;
 }
+
 html[data-hanyang-dark][data-hanyang-login] #login_btn {
   background: #25618b !important;
   color: #f4f9fd !important;

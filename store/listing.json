@@ -1,0 +1,40 @@
+{
+  "name": "HYU-LMS-dark",
+  "publisher": "kmbzn",
+  "language": "ko",
+  "summary": "한양대학교 LMS 다크 모드 by kmbzn",
+  "description": "HYU-LMS-dark는 한양대학교 LMS 화면에 최적화한 다크 모드입니다. 범용 다크 모드는 여러 사이트에 공통 규칙을 적용하므로 한양대학교 LMS의 세부 UI가 누락되거나 화면마다 색상 규칙이 달라질 수 있습니다. 그 결과 배경과 글자의 대비가 맞지 않아 실제 수업 화면에서 읽기 불편한 경우가 생깁니다. 이 확장 프로그램은 한양대학교 LMS 전용으로 대시보드, 강의실, 공지, 과제, 퀴즈, 캘린더, LearningX 콘텐츠와 연동 로그인 화면에 다크 모드를 적용합니다. 각 화면의 구조와 요소 상태를 세밀하게 고려해 배경, 글자, 카드, 표, 입력 요소의 색상을 일관되게 조정합니다. LMS에 필요한 화면별 규칙에 집중해 실제 사용에 적합한 성능과 가독성을 제공하며, 차분하고 자연스러운 색상으로 시각적 완성도를 높입니다. 우측 상단의 한양대학교 심볼을 키워 가시성을 높였으며, 대시보드 이동 등 기존 UI의 불편한 부분도 일부 개선했습니다. 설치하면 별도 설정 없이 자동으로 적용됩니다. 개인정보를 수집하거나 외부 서버로 전송하지 않습니다. 한양대학교 또는 Instructure와 관계없는 무료 비공식 확장 프로그램입니다.",
+  "homepage_url": "https://kmbzn.com",
+  "support_url": "https://kmbzn.com",
+  "support_email": "kmbzn24@gmail.com",
+  "source_url": "https://github.com/kmbzn/HYU-LMS-dark",
+  "single_purpose": "한양대학교 LMS 및 연동 로그인 화면을 다크 모드로 표시하여 읽기 편한 화면을 제공합니다.",
+  "permission_justifications": {
+    "content_scripts": "https://learning.hanyang.ac.kr/* 및 https://api.hanyang.ac.kr/oauth/* 에만 CSS와 콘텐츠 스크립트를 적용합니다. LMS의 일치하는 내부 프레임에도 다크 모드를 적용하며, 로그인 입력값을 읽거나 전송하지 않습니다.",
+    "remote_code": "원격 코드를 사용하지 않습니다. 실행되는 JavaScript와 CSS, 아이콘 및 SVG는 설치 패키지에 포함되어 있습니다."
+  },
+  "privacy_declarations": {
+    "collects_user_data": false,
+    "transmits_user_data": false,
+    "sells_user_data": false,
+    "uses_analytics": false,
+    "uses_remote_code": false,
+    "stored_locally": [],
+    "firefox_required_data_collection_permissions": ["none"]
+  },
+  "chrome": {
+    "suggested_category": "Accessibility",
+    "icon": "icons/icon-128.png",
+    "screenshots": ["store/assets/dashboard-1280x800.png"]
+  },
+  "firefox": {
+    "suggested_category": "Appearance",
+    "license": "MIT",
+    "platforms": ["Desktop"],
+    "minimum_version": "140.0",
+    "addon_id": "hyu-lms-dark@kmbzn",
+    "requires_payment": false,
+    "source_code_build_required": false
+  },
+  "reviewer_notes": "This is a free, unofficial dark theme for Hanyang University's Canvas LMS and associated OAuth login page. Dark mode is applied automatically on matching pages; there is no settings popup. Most LMS pages require an existing university account; the extension does not create or bypass university access. We do not supply a university account in this package. To review, visit https://learning.hanyang.ac.kr/ and check the dashboard and course pages with an authorized account. The accessible login page can be checked without reading student records. The extension stores no user data and makes no network requests of its own. It does not read login form values, grades, or page content for collection or transmission. It also corrects the existing LMS navigation logo's '#' destination to '/' for dashboard navigation. All runtime files are human-readable and shipped directly, with no transpilation or minification. The Firefox package declares no data collection and supports Firefox desktop 140 or later."
+}

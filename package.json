@@ -1,0 +1,16 @@
+{
+  "name": "hyu-lms-dark",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Packaging and validation for HYU-LMS-dark",
+  "license": "MIT",
+  "scripts": {
+    "build": "python3 scripts/build.py",
+    "test": "node --test tests/*.test.mjs",
+    "lint:firefox": "web-ext lint --source-dir dist/firefox --warnings-as-errors",
+    "check": "npm run build && npm test && npm run lint:firefox"
+  },
+  "devDependencies": {
+    "web-ext": "10.10.0"
+  }
+}

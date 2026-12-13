@@ -3,27 +3,24 @@
   "name": "HYU-LMS-dark",
   "version": "1.0.0",
   "description": "한양대학교 LMS 다크 모드 by kmbzn",
+  "homepage_url": "https://kmbzn.com",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "hyu-lms-dark@kmbzn",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  },
   "icons": {
     "16": "icons/icon-16.png",
     "32": "icons/icon-32.png",
     "48": "icons/icon-48.png",
     "128": "icons/icon-128.png"
-  },
-  "permissions": [
-    "storage"
-  ],
-  "host_permissions": [
-    "https://learning.hanyang.ac.kr/*"
-  ],
-  "action": {
-    "default_title": "HYU-LMS-dark",
-    "default_icon": {
-      "16": "icons/icon-16.png",
-      "32": "icons/icon-32.png",
-      "48": "icons/icon-48.png",
-      "128": "icons/icon-128.png"
-    },
-    "default_popup": "popup.html"
   },
   "content_scripts": [
     {
