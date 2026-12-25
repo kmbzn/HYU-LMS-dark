@@ -350,7 +350,8 @@ html[data-hanyang-dark] :is(.spinner, .loading-spinner, .loading-indicator, .ico
   .eHQDY_cJVF, img[src*="spinner" i], img[src*="loading" i], img[src*="ajax-loader" i], img[src*="ajax-reload" i],
   .mejs-overlay-loading span))),
 html[data-hanyang-dark][data-hanyang-frame] .xnmb-module_item-icon,
-html[data-hanyang-dark][data-hanyang-frame] #root i:empty:not(.xnlaltas-table-column-attendance_status-icon) {
+html[data-hanyang-dark][data-hanyang-frame] #root i:empty:not(.xnlaltas-table-column-attendance_status-icon,
+  :where(button > i)) {
   filter: invert(1) hue-rotate(180deg) !important;
 }
 
@@ -895,7 +896,8 @@ html[data-hanyang-dark][data-hanyang-frame] :is(.k-button, .k-dropdown-wrap, .k-
   background-image: none !important;
 }
 
-/* Only the board counters use white glyphs beside their counts. */
+/* Button and board counter icons mix dark and white artwork, so force both to white. */
+html[data-hanyang-dark][data-hanyang-frame] #root button > i:empty,
 html[data-hanyang-dark][data-hanyang-frame] #root .sc-kgUAyh > i:has(+ span) {
   filter: brightness(0) invert(1) !important;
 }
