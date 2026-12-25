@@ -26,7 +26,13 @@
   "chrome": {
     "suggested_category": "Accessibility",
     "icon": "icons/icon-128.png",
-    "screenshots": ["store/assets/dashboard-1280x800.png"]
+    "screenshots": [
+      "store/assets/1-dashboard-1280x800.png",
+      "store/assets/2-mypage-1280x800.png",
+      "store/assets/3-calendar-1280x800.png",
+      "store/assets/4-modules-1280x800.png",
+      "store/assets/5-posts-1280x800.png"
+    ]
   },
   "firefox": {
     "suggested_category": "Appearance",
