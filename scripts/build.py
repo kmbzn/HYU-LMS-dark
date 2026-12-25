@@ -13,6 +13,8 @@ DIST = ROOT / "dist"
 def runtime_files(manifest):
     files = {"LICENSE"}
     files.update(manifest["icons"].values())
+    files.add(manifest["action"]["default_popup"])
+    files.add("popup.js")
     for script in manifest["content_scripts"]:
         files.update(script.get("js", []))
         files.update(script.get("css", []))

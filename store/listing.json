@@ -11,6 +11,7 @@
   "single_purpose": "한양대학교 LMS 및 연동 로그인 화면을 다크 모드로 표시하여 읽기 편한 화면을 제공합니다.",
   "permission_justifications": {
     "content_scripts": "https://learning.hanyang.ac.kr/* 및 https://api.hanyang.ac.kr/oauth/* 에만 CSS와 콘텐츠 스크립트를 적용합니다. LMS의 일치하는 내부 프레임에도 다크 모드를 적용하며, 로그인 입력값을 읽거나 전송하지 않습니다.",
+    "storage": "툴바 팝업에서 선택한 다크 모드 켜기/끄기 설정만 브라우저에 로컬로 저장합니다.",
     "remote_code": "원격 코드를 사용하지 않습니다. 실행되는 JavaScript와 CSS, 아이콘 및 SVG는 설치 패키지에 포함되어 있습니다."
   },
   "privacy_declarations": {
@@ -19,7 +20,7 @@
     "sells_user_data": false,
     "uses_analytics": false,
     "uses_remote_code": false,
-    "stored_locally": [],
+    "stored_locally": ["다크 모드 켜기/끄기 설정"],
     "firefox_required_data_collection_permissions": ["none"]
   },
   "chrome": {
@@ -36,5 +37,5 @@
     "requires_payment": false,
     "source_code_build_required": false
   },
-  "reviewer_notes": "This is a free, unofficial dark theme for Hanyang University's Canvas LMS and associated OAuth login page. Dark mode is applied automatically on matching pages; there is no settings popup. Most LMS pages require an existing university account; the extension does not create or bypass university access. We do not supply a university account in this package. To review, visit https://learning.hanyang.ac.kr/ and check the dashboard and course pages with an authorized account. The accessible login page can be checked without reading student records. The extension stores no user data and makes no network requests of its own. It does not read login form values, grades, or page content for collection or transmission. It also corrects the existing LMS navigation logo's '#' destination to '/' for dashboard navigation. All runtime files are human-readable and shipped directly, with no transpilation or minification. The Firefox package declares no data collection and supports Firefox desktop 140 or later."
+  "reviewer_notes": "This is a free, unofficial dark theme for Hanyang University's Canvas LMS and associated OAuth login page. Dark mode is applied automatically on matching pages, and the toolbar popup has a single switch that turns it on or off. Most LMS pages require an existing university account; the extension does not create or bypass university access. We do not supply a university account in this package. To review, visit https://learning.hanyang.ac.kr/ and check the dashboard and course pages with an authorized account. The accessible login page can be checked without reading student records. The extension stores only that on/off preference locally with the storage permission, stores no user data and makes no network requests of its own. It does not read login form values, grades, or page content for collection or transmission. It also corrects the existing LMS navigation logo's '#' destination to '/' for dashboard navigation. All runtime files are human-readable and shipped directly, with no transpilation or minification. The Firefox package declares no data collection and supports Firefox desktop 140 or later."
 }

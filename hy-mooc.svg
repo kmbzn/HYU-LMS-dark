@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="42" height="35" viewBox="-5.25 -4.375 52.5 43.75" fill="none" stroke="white" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+  <g id="laptop">
+    <path d="M1.75 29.1V20c0-.7.32-1 1-1H20.1c.88 0 1.4.32 1.4 1.1v9"/>
+    <rect x="10.25" y="21.25" width="4.5" height="4.73" rx="2.25"/>
+    <path d="M8 29.1v-.57c0-1.68 1.15-2.55 3.05-2.55h2.9c1.91 0 2.8.87 2.8 2.55v.57"/>
+    <path d="M.75 31.25h8.9v1h4.45v-1H22.75v1.22c0 .96-.52 1.28-1.45 1.28H2.2c-.96 0-1.45-.46-1.45-1.4Z"/>
+  </g>
+  <use href="#laptop" x="18.5" y="-18.25"/>
+  <path d="M10.25 16.1V9.5q0-2.18 2.05-2.55M7.55 13.84l2.7 2.48 2.49-2.48M31.75 18.52v7.27q0 2-2.05 2.22M29.05 20.95l2.7-2.7 2.5 2.7"/>
+  <path d="M14.52 6.65h.12m2.37 0h.12m7.05 21.5h.12m2.4 0h.12"/>
+</svg>

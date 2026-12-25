@@ -11,13 +11,14 @@ const read = name => readFileSync(join(root, name), 'utf8');
 const manifest = JSON.parse(read('manifest.json'));
 const content = read('content.js');
 
-function contentEnvironment({ hostname = 'learning.hanyang.ac.kr', pathname = '/', frame = false } = {}) {
+function contentEnvironment({ hostname = 'learning.hanyang.ac.kr', pathname = '/', frame = false, enabled = true } = {}) {
   const attributes = new Set();
   const properties = new Map();
   const listeners = {};
   const document = {
     documentElement: {
       setAttribute: name => attributes.add(name),
+      toggleAttribute: (name, enabled) => enabled ? attributes.add(name) : attributes.delete(name),
       style: { setProperty: (name, value) => properties.set(name, value) },
     },
     addEventListener: (name, callback) => { listeners[name] = callback; },
@@ -25,15 +26,52 @@ function contentEnvironment({ hostname = 'learning.hanyang.ac.kr', pathname = '/
   };
   const window = {};
   window.top = frame ? {} : window;
-  const chrome = { runtime: { getURL: name => `test-extension://${name}` } };
+  let storageListener;
+  const chrome = { storage: {
+    local: { get: (defaults, callback) => callback({ enabled }) },
+    onChanged: { addListener: callback => { storageListener = callback; } },
+  }, runtime: { getURL: name => `test-extension://${name}` } };
   vm.runInNewContext(content, { location: { hostname, pathname }, document, window, chrome });
-  return { attributes, properties, document, listeners };
+  return { attributes, properties, document, listeners, storageListener };
 }
 
-test('dark mode is always applied immediately without saved preferences', () => {
+test('dark mode defaults to enabled and follows saved preferences', () => {
   const env = contentEnvironment();
   assert.ok(env.attributes.has('data-hanyang-dark'));
-  assert.equal(env.document.documentElement.style.colorScheme, 'dark');
+  assert.ok(!contentEnvironment({ enabled: false }).attributes.has('data-hanyang-dark'));
+  env.storageListener({ enabled: { newValue: false } }, 'local');
+  assert.ok(!env.attributes.has('data-hanyang-dark'));
+  env.storageListener({ enabled: { newValue: true } }, 'local');
+  assert.ok(env.attributes.has('data-hanyang-dark'));
+});
+
+test('My Page uses its own theme without the generic frame overrides', () => {
+  const env = contentEnvironment({ pathname: '/learningx/lti/dashboard', frame: true });
+  assert.ok(env.attributes.has('data-hanyang-dashboard-dark'));
+  assert.ok(!env.attributes.has('data-hanyang-dark'));
+  env.storageListener({ enabled: { newValue: false } }, 'local');
+  assert.ok(!env.attributes.has('data-hanyang-dashboard-dark'));
+  env.storageListener({ enabled: { newValue: true } }, 'local');
+  assert.ok(env.attributes.has('data-hanyang-dashboard-dark'));
+});
+
+test('native popup restores and saves the toggle preference', () => {
+  const checkbox = { disabled: true };
+  let change;
+  let saved;
+  checkbox.addEventListener = (event, callback) => { assert.equal(event, 'change'); change = callback; };
+  vm.runInNewContext(read('popup.js'), {
+    document: { getElementById: () => checkbox },
+    chrome: { storage: { local: {
+      get: (defaults, callback) => callback({ enabled: false }),
+      set: value => { saved = value.enabled; },
+    } } },
+  });
+  assert.equal(checkbox.checked, false);
+  assert.equal(checkbox.disabled, false);
+  checkbox.checked = true;
+  change();
+  assert.equal(saved, true);
 });
 
 test('login and LearningX frames receive the correct theme scopes', () => {
@@ -44,9 +82,9 @@ test('login and LearningX frames receive the correct theme scopes', () => {
 });
 
 test('store packages include only runtime assets and the license', () => {
-  const expected = ['LICENSE', 'content.js', 'dark-mode.css', 'hanyang-symbol.svg',
+  const expected = ['LICENSE', 'content.js', 'dark-mode.css', 'hanyang-symbol.svg', 'hy-on.svg', 'hy-mooc.svg',
     'icons/icon-16.png', 'icons/icon-32.png', 'icons/icon-48.png', 'icons/icon-128.png',
-    'manifest.json'].sort();
+    'manifest.json', 'popup.html', 'popup.js'].sort();
   for (const browser of ['chrome', 'firefox']) {
     const archive = join(root, 'dist', `HYU-LMS-dark-${browser}-${manifest.version}.zip`);
     const entries = execFileSync('python3', ['-c',
@@ -54,8 +92,8 @@ test('store packages include only runtime assets and the license', () => {
     assert.deepEqual(JSON.parse(entries), expected);
     const packaged = JSON.parse(read(`dist/${browser}/manifest.json`));
     assert.equal(packaged.version, manifest.version);
-    assert.ok(!packaged.permissions);
-    assert.ok(!packaged.action);
+    assert.deepEqual(packaged.permissions, ['storage']);
+    assert.equal(packaged.action.default_popup, 'popup.html');
     assert.ok(!packaged.host_permissions);
     assert.deepEqual(packaged.content_scripts.flatMap(script => script.matches),
       ['https://learning.hanyang.ac.kr/*', 'https://api.hanyang.ac.kr/oauth/*']);
@@ -85,7 +123,7 @@ test('store metadata uses the configured public contacts and existing assets', (
     assert.equal(png.readUInt32BE(16), width, asset);
     assert.equal(png.readUInt32BE(20), height, asset);
   }
-  for (const file of ['content.js']) {
+  for (const file of ['content.js', 'popup.js']) {
     execFileSync(process.execPath, ['--check', join(root, file)]);
   }
   assert.equal(readdirSync(join(root, 'dist')).filter(name => name.endsWith('.zip')).length, 2);

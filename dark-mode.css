@@ -1,7 +1,14 @@
 /* Hanyang LMS (Canvas) — soft charcoal surfaces with restrained blue accents. */
-html[data-hanyang-dark] {
+@media screen {
+/* ==========================================================================
+   Theme tokens
+   ========================================================================== */
+
+html[data-hanyang-dark],
+html[data-hanyang-dashboard-dark] {
   color-scheme: dark !important;
   --hy-bg: #141414;
+  --hy-sidebar: #202020;
   --hy-card: #1c1c1c;
   --hy-overlay: #202020;
   --hy-control: #282828;
@@ -12,12 +19,64 @@ html[data-hanyang-dark] {
   --hy-text: #f0f2f4;
   --hy-muted: #c6ccd2;
   --hy-link: #a9d7fa;
+  --hy-primary: #25618b;
+  --hy-info-bg: #20394b;
+  --hy-success-bg: #203d29;
+  --hy-danger-bg: #4b2426;
   background: var(--hy-bg) !important;
+  scrollbar-color: #465361 var(--hy-bg) !important;
+}
+
+/* InstUI secondary buttons, modal sections and checkboxes. */
+html[data-hanyang-dark] {
+  --fQfxa-secondaryBackground: var(--hy-control) !important;
+  --fQfxa-secondaryHoverBackground: var(--hy-hover) !important;
+  --fQfxa-secondaryActiveBackground: var(--hy-selected) !important;
+  --fQfxa-secondaryBorderColor: var(--hy-border) !important;
+  --fQfxa-secondaryColor: var(--hy-text) !important;
+  --fvvQs-background: rgb(0 0 0 / 65%) !important;
+  --deUoG-background: var(--hy-overlay) !important;
+  --deUoG-textColor: var(--hy-text) !important;
+  --deUoG-borderColor: var(--hy-border) !important;
+  --cDMBL-background: var(--hy-overlay) !important;
+  --cDMBL-borderColor: var(--hy-border) !important;
+  --dNoYT-background: var(--hy-surface-raised) !important;
+  --dNoYT-borderColor: var(--hy-border) !important;
+  --yyQPt-background: var(--hy-control) !important;
+  --yyQPt-labelColor: var(--hy-text) !important;
+  --yyQPt-checkedLabelColor: var(--hy-text) !important;
+  --yyQPt-checkedBackground: var(--hy-primary) !important;
+  --yyQPt-checkedBorderColor: var(--hy-link) !important;
+  --yyQPt-hoverBorderColor: var(--hy-link) !important;
+  --yyQPt-focusBorderColor: var(--hy-link) !important;
+  --fQfxa-secondaryGhostColor: var(--hy-text) !important;
+  --fQfxa-secondaryGhostHoverBackground: var(--hy-hover) !important;
+  --fQfxa-secondaryGhostActiveBackground: var(--hy-selected) !important;
+  --brMfX-background: var(--hy-overlay) !important;
+  --qBMHb-background: var(--hy-surface-raised) !important;
+  --qBMHb-borderColor: var(--hy-border) !important;
+  --XBLto-defaultBackground: var(--hy-control) !important;
+  --dpCPB-background: var(--hy-control) !important;
+  --dpCPB-color: var(--hy-text) !important;
+  --dpCPB-borderColor: var(--hy-border) !important;
+  --eAJaG-background: var(--hy-surface-raised) !important;
+  --eAJaG-color: var(--hy-text) !important;
+  --bZMhq-background: var(--hy-surface-raised) !important;
+  --bZMhq-dangerColor: #ff6b6b !important;
+  --dfDow-background: var(--hy-control) !important;
+  --dfDow-color: var(--hy-text) !important;
+  --dfDow-otherMonthColor: var(--hy-muted) !important;
+  --eZsEe-background: var(--hy-control) !important;
+  --eZsEe-color: var(--hy-text) !important;
+  --fCrpb-secondaryColor: var(--hy-muted) !important;
+  --fCrpb-primaryColor: var(--hy-text) !important;
 }
 
 /* Shared InstUI accent tokens also cover nested badges, icons, and text buttons. */
 html[data-hanyang-dark],
 html[data-hanyang-dark] .fOyUs_bGBk {
+  --fOyUs-backgroundPrimary: var(--hy-control) !important;
+  --fOyUs-color: var(--hy-text) !important;
   --ic-link-color: var(--hy-link) !important;
   --cnWSA-colorPrimary: var(--hy-link) !important;
   --cnWSA-color: var(--hy-bg) !important;
@@ -30,6 +89,32 @@ html[data-hanyang-dark] .fOyUs_bGBk {
   --eHiXd-iconHoverColor: var(--hy-link) !important;
 }
 
+/* Theme the shared radio component, including segmented selection and focus. */
+html[data-hanyang-dark] .fNHEA_bGBk {
+  --fNHEA-labelColor: var(--hy-text) !important;
+  --fNHEA-background: var(--hy-surface-raised) !important;
+  --fNHEA-borderColor: var(--hy-border) !important;
+  --fNHEA-hoverBorderColor: var(--hy-link) !important;
+  --fNHEA-toggleBackgroundOff: var(--hy-surface-raised) !important;
+  --fNHEA-toggleHandleText: var(--hy-text) !important;
+  --fNHEA-focusBorderColor: var(--hy-link) !important;
+  --fNHEA-toggleShadow: inset 0 0 0 1px var(--hy-border) !important;
+}
+
+/* ==========================================================================
+   Base typography, surfaces, text and dividers
+   ========================================================================== */
+
+/* Preserve the site's code and icon fonts, including nested syntax highlighting. */
+html:is([data-hanyang-dark], [data-hanyang-dashboard-dark]),
+html:is([data-hanyang-dark], [data-hanyang-dashboard-dark]) :where(*:not(
+  :is(code, pre, kbd, samp), :is(code, pre, kbd, samp) *,
+  .k-icon, [class^="icon-"], [class*=" icon-"],
+  [style*="font-family" i]:is(i, [aria-hidden="true"]), svg, svg *
+)) {
+  font-family: system-ui, sans-serif !important;
+}
+
 /* LearningX tools embedded in course pages use their own document. */
 html[data-hanyang-dark][data-hanyang-frame],
 html[data-hanyang-dark][data-hanyang-frame] :where(body, #root, main, section, article,
@@ -39,24 +124,19 @@ html[data-hanyang-dark][data-hanyang-frame] :where(body, #root, main, section, a
   border-color: var(--hy-border) !important;
 }
 
-html[data-hanyang-dark] body,
-html[data-hanyang-dark] :is(#application, #main, #main_content, #content, #dashboard, #minical,
-  #context-list-holder),
+html:is([data-hanyang-dark], [data-hanyang-dashboard-dark]) body,
+html[data-hanyang-dark] :is(#application, #main, #main_content, #content, #dashboard,
+  .rs-section > div),
 html[data-hanyang-dark] :is(.ic-app, .ic-Layout-columns, .ic-dashboard-app, .ic-Dashboard__content,
   .ic-Dashboard__contentWrapper, .ic-Layout-mainContent, .ic-Layout-contentWrapper, .ic-Layout-contentMain,
   .ic-Dashboard, .context_module, .item-group-container, .discussionTopic, .user_content,
   .wiki-page, .show-content, .pages, .assignment, .syllabus, .ic-app-nav-toggle-and-crumbs,
-  .ic-Dashboard-header__layout, .ic-Action-header),
+  .ic-Dashboard-header__layout, .ic-Action-header):not(:where(.xnmb-module_item-icon)),
 html[data-hanyang-dark] [role="dialog"]:has(.GradesDisplay-styles__course),
 html[data-hanyang-dark] [role="dialog"]:has(.GradesDisplay-styles__course) div,
 html[data-hanyang-dark] #minical .fc-body {
   background: var(--hy-bg) !important;
   color: var(--hy-text) !important;
-}
-
-/* Canvas's content-height sidebar divider can stop midway down the page. */
-html[data-hanyang-dark] :is(#main, .ic-Layout-columns, .ic-Layout-contentWrapper, #left-side) {
-  border-inline: 0 !important;
 }
 
 html[data-hanyang-dark] :is(#left-side, #right-side),
@@ -66,15 +146,6 @@ html[data-hanyang-dark] :is(.ic-app-header, .ic-app-header__main-navigation, .ic
   background-color: var(--hy-bg) !important;
   color: var(--hy-text) !important;
   border-color: var(--hy-border) !important;
-}
-
-html[data-hanyang-dark] .ic-app-header,
-html[data-hanyang-dark] .ic-app-header :is(a, button, svg),
-html[data-hanyang-dark] #dashboard-planner-header button svg,
-html[data-hanyang-dark][data-hanyang-frame] :is(summary, button, [role="button"]) :is(i,
-  svg, [class*="icon"], [class*="Icon"]) {
-  color: var(--hy-text) !important;
-  fill: currentColor !important;
 }
 
 html[data-hanyang-dark] :is(.ic-DashboardCard, .ic-DashboardCard__details, .ic-DashboardCard__header,
@@ -89,6 +160,7 @@ html[data-hanyang-dark] #dashboard-planner :is(.planner-day h2, .PlannerItem-sty
   .PlannerItem-styles__metrics) span:not(a span):not([role="img"] span),
 html[data-hanyang-dark] [role="dialog"]:has(.GradesDisplay-styles__course) :is(h2, span):not(a span),
 html[data-hanyang-dark] .ig-header :is(button, h2),
+html[data-hanyang-dark] #right-side .details .header,
 html[data-hanyang-dark] .header-bar button,
 html[data-hanyang-dark] .headerBar button,
 html[data-hanyang-dark] :is(.comments, .submission-details-comments) .comment,
@@ -102,8 +174,8 @@ html[data-hanyang-dark][data-hanyang-frame] :where(span):not(:where(a *, button 
   .text-secondary, .text-primary, .text-info, .badge-primary, .badge-info, .label-primary,
   .label-info) *)),
 html[data-hanyang-dark][data-hanyang-frame] summary::marker,
-html[data-hanyang-dark] #nav-tray-portal label,
-html[data-hanyang-dark] #nav-tray-portal label span,
+html[data-hanyang-dark] :is(#nav-tray-portal, .fLzZc_bGBk) label,
+html[data-hanyang-dark] :is(#nav-tray-portal, .fLzZc_bGBk) label span,
 html[data-hanyang-dark] :is(.ic-avatar, .avatar, .avatar-initials, .ic-avatar__initials):not(:has(img)):not([style*="url(" i]) :not(.screenreader-only),
 html[data-hanyang-dark] span[data-fs-exclude="true"][role="img"]:has(> img:not([src]),
   > img[src=""]) > span[aria-hidden="true"],
@@ -112,25 +184,20 @@ html[data-hanyang-dark][data-hanyang-login] :is(h1, h2, p, label, dt, dd, addres
   color: var(--hy-text) !important;
 }
 
-html[data-hanyang-dark] .ic-DashboardCard__box {
-  background-color: var(--hy-bg) !important;
-}
-
 html[data-hanyang-dark] :is(.ic-notice, .ic-Notice, .ic-alert, .ic-Alert, .alert, .muted-notice,
   .cvphu_bgqc),
-html[data-hanyang-dark] :is(.ic-notice, .ic-Notice, .ic-alert, .ic-Alert, .alert, .muted-notice) *,
-html[data-hanyang-dark] [role="alert"],
-html[data-hanyang-dark] .cvphu_bgqc :is(.cvphu_caGd, button, button > span) {
+html[data-hanyang-dark] :is(.ic-notice, .ic-Notice, .ic-alert, .ic-Alert, .alert, .muted-notice,
+  .cvphu_bgqc) :not(:where(.cvphu_dnnz, .cvphu_dnnz *)),
+html[data-hanyang-dark] :is(.ic-flash, [class*="ic-flash-"]:not(.ic-flash__icon)),
+html[data-hanyang-dark] [role="alert"] {
   background: var(--hy-bg) !important;
   color: var(--hy-text) !important;
-  border-color: var(--hy-border) !important;
   text-shadow: none !important;
-}
 
-html[data-hanyang-dark] .ic-DashboardCard__header_image,
-html[data-hanyang-dark] .ic-DashboardCard__header_image img {
-  /* Keep course-specific color bands and course artwork intact. */
-  filter: none !important;
+  /* InstUI alert borders convey the notification type. */
+  &:not(.cvphu_bgqc, .cvphu_bgqc *) {
+    border-color: var(--hy-border) !important;
+  }
 }
 
 /* Course titles carry their representative color on their child elements. */
@@ -141,14 +208,16 @@ html[data-hanyang-dark] .quiz_score * {
   color: inherit !important;
 }
 
-html[data-hanyang-dark] :is(.subtitle, .context, .date, .details, .muted, .submission-details-header__time),
+html[data-hanyang-dark] :is(.subtitle, .context, .date, .details, .muted, .submission-details-header__time,
+  .event-details-timestring, .discussion-fyi),
 html[data-hanyang-dark] input::placeholder,
 html[data-hanyang-dark] textarea::placeholder,
 html[data-hanyang-dark] #right-side :is(.context, .details, .muted),
 html[data-hanyang-dark] #right-side :is(span, b, strong),
 html[data-hanyang-dark] :is(.student-group-header, .student-group-list) :is(span, small,
   i):not(a *),
-html[data-hanyang-dark] table :is(td div, td span, th span),
+html[data-hanyang-dark] .treeLabel i,
+html[data-hanyang-dark] table :is(td div, td span, th span):not(.course-color-block),
 html[data-hanyang-dark] .ui-tabs-panel label,
 html[data-hanyang-dark] :is(.comments, .submission-details-comments) :is(.author_name, .posted_at),
 html[data-hanyang-dark] :is(.comments, .submission-details-comments) .comment_list .comment > div:last-child,
@@ -160,18 +229,23 @@ html[data-hanyang-dark]:where([data-hanyang-frame]) :is(.badge, .label, .text-mu
 html[data-hanyang-dark][data-hanyang-frame] :where(p, span, h1, h2, h3, h4, h5, h6, nav,
   aside, dl, dt, dd, fieldset, legend),
 html[data-hanyang-dark] :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, legend,
-  fieldset, blockquote, code, pre, thead, tbody, tfoot, .border, .ic-app-nav-toggle-and-crumbs,
-  .ic-app-footer, .page-header, .ic-Dashboard-header__layout, .ic-Action-header, .ic-Form-actions,
+  fieldset, blockquote, .pill, thead, tbody, tfoot, .border, .ic-app-nav-toggle-and-crumbs,
+  .ic-app-footer, .mini-cal-header, .page-header, .ic-Dashboard-header__layout, .ic-Action-header, .ic-Form-actions,
   .ic-Legend, .page-action-list a, .list-view ul, .stream-category, .stream-item, .communication_message,
-  .item-group, .item-group-expandable, .ig-sublist, .assignment_group, .group_header, .collaboration,
+  .item-group, .item-group-expandable, .ig-sublist, .assignment_group, .student-assignment-overview,
+  .group_header, .student-groups, .collaboration,
   .ui-tabs, .ui-tabs-nav, .ui-tabs-nav li, .ui-widget-header, .ui-datepicker, .ui-datepicker-time,
-  .ui-dialog-buttonpane, .ReactModal__Header, .ReactModal__Footer, .ic-Modal__header, .ic-Modal__footer,
-  .form-controls, .bbhNB_bGBk, .ColorPicker__Container),
+  .ReactModal__Header, .ReactModal__Footer, .ic-Modal__header, .ic-Modal__footer,
+  .form-controls, .form-actions, .feature-flag, .planner-item, .planner-completed-items, .event-details-header, .event-details-content,
+  .message-header, .message-item-view, .submission-details-header__heading-and-grades,
+  [class*="discussions-v2__wrapper"], .bbhNB_bGBk, .ColorPicker__Container, .ic-Input-group__add-on),
 html[data-hanyang-dark] :is(.ic-DashboardCard, .ic-DashboardCard__details, .ic-DashboardCard__footer,
   .item-group-condensed, .ic-avatar, .avatar),
+html[data-hanyang-dark] :is(.ef-header, .ef-folder-content, .ef-directory-header, .ef-footer),
+html[data-hanyang-dark] .Opportunities-styles__item,
 html[data-hanyang-dark] hr,
 html[data-hanyang-dark] #minical,
-html[data-hanyang-dark] #minical :where(*),
+html[data-hanyang-dark] #minical .fc-toolbar,
 html[data-hanyang-dark] :is(#discussion-managebar, #discussion_container, #discussion_topic,
   #discussion_topic > .entry-content, #discussion_topic .discussion-section, #discussion_topic .discussion-fyi,
   #discussion-toolbar, #discussion_subentries, #filterResults),
@@ -179,61 +253,30 @@ html[data-hanyang-dark] .question .answer {
   border-color: var(--hy-border) !important;
 }
 
-html[data-hanyang-dark] .planner-event {
-  background-color: var(--hy-bg) !important;
-  color: var(--hy-text) !important;
+html[data-hanyang-dark] ::selection {
+  background: #355f7e !important;
+  color: #fff !important;
 }
 
-/* Canvas rows draw their separators with inset and outer shadows. */
-html[data-hanyang-dark] .ic-item-row {
-  box-shadow: 0 -1px 0 var(--hy-border), inset 0 -1px 0 var(--hy-border) !important;
-}
+/* ==========================================================================
+   Shared controls, tables and indicators
+   ========================================================================== */
 
-/* Dashboard list view: keep course-colored borders and icons. */
-html[data-hanyang-dark] #dashboard-planner :is(.PlannerApp, .planner-day, .planner-grouping,
-  .Grouping-styles__hero, .Grouping-styles__overlay, .Grouping-styles__items, .planner-item,
-  .planner-completed-items),
-html[data-hanyang-dark] #dashboard-planner-header,
-html[data-hanyang-dark] #dashboard-planner-header .PlannerHeader {
-  background: var(--hy-bg) !important;
-}
-
-html[data-hanyang-dark] #dashboard-planner .PlannerApp > div > span > button,
-html[data-hanyang-dark] .question .header,
-html[data-hanyang-dark] .module-sequence-footer :is(a, button) {
-  background: var(--hy-surface-raised) !important;
-  color: var(--hy-text) !important;
-  border-color: var(--hy-border) !important;
-}
-
-html[data-hanyang-dark] #dashboard-planner .Grouping-styles__title,
-html[data-hanyang-dark][data-hanyang-login] #bottom .box {
-  background: transparent !important;
-}
-
-html[data-hanyang-dark] #dashboard-planner .Grouping-styles__title::after {
-  background-color: color-mix(in srgb, var(--eOFoE-titleColor, #67afe8) 70%, white) !important;
-  border-color: color-mix(in srgb, var(--eOFoE-titleColor, #67afe8) 70%, white) !important;
-}
-
-html[data-hanyang-dark] #dashboard-planner .planner-day > div > span {
-  color: var(--hy-muted) !important;
-  background: transparent !important;
-}
-
-html[data-hanyang-dark] #dashboard-planner .Grouping-styles__items {
-  border-color: color-mix(in srgb, var(--eOFoE-titleColor, #67afe8) 70%, white) !important;
-}
-
-html[data-hanyang-dark] #dashboard-planner .PlannerItem-styles__completed input:not(:checked)+label .yyQPt_cSXm {
-  background: var(--hy-control) !important;
+html[data-hanyang-dark] :is(.pill, .form-actions) {
+  box-shadow: none !important;
 }
 
 html[data-hanyang-dark] #dashboard-planner-header button,
 html[data-hanyang-dark] .ig-header,
-html[data-hanyang-dark][data-hanyang-frame] :is(summary, button, [role="button"]),
+html[data-hanyang-dark] :is(.ac-token, .ac-result-container, .ac-result-list, .ac-result),
+html[data-hanyang-dark][data-hanyang-frame] :is(summary, .k-picker, .dropdown-toggle, button, [role="button"]),
 html[data-hanyang-dark] :is(.al-dropdown__container .al-trigger, .al-options, .al-options li,
-  .al-options a, .ui-menu, .ui-menu li, .ui-menu a, [role="menu"], [role="menuitem"]),
+  .al-options a, .ui-menu, .ui-menu li, .ui-menu a, .dropdown-menu, [role="menu"], [role="menuitem"]),
+html[data-hanyang-dark] #skip_navigation_link,
+html[data-hanyang-dark] :is(.open-message, .total-items, .current-context-code, .autocomplete_menu li,
+  .ui-state-default:not(:where(.ui-button, .ui-tabs-nav li))),
+html[data-hanyang-dark] button:not([class]),
+html[data-hanyang-dark] :is(.pagination, .pager) .disabled > :is(a, span),
 html[data-hanyang-dark] span[data-fs-exclude="true"][role="img"]:has(> img:not([src]),
   > img[src=""]):has(> span[aria-hidden="true"]) {
   background: var(--hy-control) !important;
@@ -241,31 +284,16 @@ html[data-hanyang-dark] span[data-fs-exclude="true"][role="img"]:has(> img:not([
   border-color: var(--hy-border) !important;
 }
 
-html[data-hanyang-dark] [role="dialog"]:has(.GradesDisplay-styles__course) a,
-html[data-hanyang-dark] [role="dialog"]:has(.GradesDisplay-styles__course) a span,
-html[data-hanyang-dark] #breadcrumbs,
-html[data-hanyang-dark] #breadcrumbs :where(*) {
-  background: transparent !important;
-  color: var(--hy-link) !important;
-}
-
-html[data-hanyang-dark] [role="dialog"]:has(.GradesDisplay-styles__course) button {
-  background: transparent !important;
-  color: var(--hy-text) !important;
-}
-
-html[data-hanyang-dark] [role="dialog"]:has(.GradesDisplay-styles__course) button svg,
-html[data-hanyang-dark] [role="menu"] :is([role="menuitemradio"], [role="menuitemcheckbox"]) svg {
-  fill: currentColor !important;
-}
-
-html[data-hanyang-dark] input:not([type="checkbox"]):not([type="radio"]),
+html[data-hanyang-dark] input:not([type="checkbox"], [type="radio"], .ac-input),
 html[data-hanyang-dark] textarea,
 html[data-hanyang-dark] select,
-html[data-hanyang-dark] :is(.ui-dialog, .ui-dialog-content, .ui-dialog-titlebar, .ReactModal__Content,
+html[data-hanyang-dark] :is(.ui-dialog, .ui-dialog-content, .ui-dialog-titlebar, .ui-dialog-buttonpane,
+  .ui-datepicker, .ui-datepicker-header, .ui-dialog .ui-tabs-panel, .ui-dialog .ui-tabs-nav .ui-tabs-active,
+  .ReactModal__Content,
   .ic-Modal__content, .flashalert-message, .select2-drop, .select2-results),
 html[data-hanyang-dark] .ReactModal__Content > div,
 html[data-hanyang-dark] .ic-Modal__content > div,
+html[data-hanyang-dark] :is(code, pre, kbd, samp),
 html[data-hanyang-dark] .select2-container .select2-choice,
 html[data-hanyang-dark] :is(.Button, .btn, .ui-button):not(:where(.Button--primary, .btn-primary,
   .btn-success, .btn-danger, .btn-warning, .ic-DashboardCard *, .ic-app-header *)),
@@ -289,7 +317,7 @@ html[data-hanyang-dark] [role="button"] {
 
 html[data-hanyang-dark] :is(.Button--primary, .btn-primary),
 html[data-hanyang-dark][data-hanyang-login] #login_btn {
-  background-color: #25618b !important;
+  background-color: var(--hy-primary) !important;
   border-color: #3479a8 !important;
   color: #f4f9fd !important;
 }
@@ -306,15 +334,6 @@ html[data-hanyang-dark][data-hanyang-frame] :is(.text-primary, .text-info, .badg
   color: var(--hy-link) !important;
 }
 
-html[data-hanyang-dark] ::selection {
-  background: #355f7e !important;
-  color: #fff !important;
-}
-
-html[data-hanyang-dark] ::-webkit-scrollbar-track { background: var(--hy-bg); }
-
-html[data-hanyang-dark] ::-webkit-scrollbar-thumb { background: #465361; border-radius: 8px; }
-
 /* Replace only the animated input background; keep field colors untouched. */
 html[data-hanyang-dark] input.loading {
   filter: none !important;
@@ -322,6 +341,8 @@ html[data-hanyang-dark] input.loading {
 }
 
 /* Invert loading indicators without inverting their surrounding content. */
+html[data-hanyang-dashboard-dark] :is(.xnms-performance-optimization-todo_loading-description,
+  .xnsti-right-dday) > i,
 html[data-hanyang-dark] :is(.spinner, .loading-spinner, .loading-indicator, .icon-loading,
   .loadingIndicator, .paginatedLoadingIndicator, .eHQDY_cJVF, img[src*="spinner" i], img[src*="loading" i],
   img[src*="ajax-loader" i], img[src*="ajax-reload" i], .mejs-overlay-loading span):not(:has(:is(.spinner,
@@ -329,64 +350,8 @@ html[data-hanyang-dark] :is(.spinner, .loading-spinner, .loading-indicator, .ico
   .eHQDY_cJVF, img[src*="spinner" i], img[src*="loading" i], img[src*="ajax-loader" i], img[src*="ajax-reload" i],
   .mejs-overlay-loading span))),
 html[data-hanyang-dark][data-hanyang-frame] .xnmb-module_item-icon,
-html[data-hanyang-dark][data-hanyang-frame] #root i {
+html[data-hanyang-dark][data-hanyang-frame] #root i:empty:not(.xnlaltas-table-column-attendance_status-icon) {
   filter: invert(1) hue-rotate(180deg) !important;
-}
-
-/* Module disclosure controls need no button surface or icon inversion. */
-html[data-hanyang-dark][data-hanyang-frame] .xnmb-module-left-wrapper,
-html[data-hanyang-dark][data-hanyang-frame] #root .xnmb-module-left-wrapper i {
-  background: transparent !important;
-  color: #fff !important;
-  filter: none !important;
-}
-
-/* Collapsed navigation labels and their arrows share a dark gray surface. */
-html[data-hanyang-dark] body:not(.primary-nav-expanded) .menu-item__text,
-html[data-hanyang-dark] #nav-tray-portal button,
-html[data-hanyang-dark] :is(.ic-avatar, .avatar, .avatar-initials, .ic-avatar__initials):not(:has(img)):not([style*="url(" i]) {
-  background-color: var(--hy-control) !important;
-  color: var(--hy-text) !important;
-}
-
-html[data-hanyang-dark] body:not(.primary-nav-expanded) .menu-item__text::after {
-  border-right-color: var(--hy-control) !important;
-}
-
-/* Keep the selected global navigation item distinct on the dark sidebar. */
-html[data-hanyang-dark] .ic-app-header__menu-list-item--active :is(a, button),
-html[data-hanyang-dark] .ic-app-header a[aria-current="page"] {
-  background-color: var(--hy-selected) !important;
-}
-
-html[data-hanyang-dark] :is(.ic-app-header__menu-list-item--active :is(a, button), .ic-app-header a[aria-current="page"]),
-html[data-hanyang-dark] :is(.ic-app-header__menu-list-item--active :is(a, button), .ic-app-header a[aria-current="page"]) * {
-  color: #fff !important;
-  fill: currentColor !important;
-}
-
-/* Inbox selection controls use a custom checkbox with a white surface. */
-html[data-hanyang-dark] .select-checkbox input[type="checkbox"]:not(:checked)+label span[aria-hidden="true"] {
-  background-color: var(--hy-control) !important;
-  border-color: #a0a0a0 !important;
-}
-
-/* Theme the shared radio component, including segmented selection and focus. */
-html[data-hanyang-dark] .fNHEA_bGBk {
-  --fNHEA-labelColor: var(--hy-text) !important;
-  --fNHEA-background: var(--hy-surface-raised) !important;
-  --fNHEA-borderColor: var(--hy-border) !important;
-  --fNHEA-hoverBorderColor: var(--hy-link) !important;
-  --fNHEA-toggleBackgroundOff: var(--hy-surface-raised) !important;
-  --fNHEA-toggleHandleText: var(--hy-text) !important;
-  --fNHEA-focusBorderColor: var(--hy-link) !important;
-  --fNHEA-toggleShadow: inset 0 0 0 1px var(--hy-border) !important;
-}
-
-html[data-hanyang-dark] :is(.ic-DashboardCard, .ic-DashboardCard__details, .ic-DashboardCard__header_content,
-  .ic-DashboardCard__link, .ic-DashboardCard__action-container, .ic-DashboardCard__action-layout,
-  .ic-DashboardCard__footer) {
-  background: var(--hy-card) !important;
 }
 
 html[data-hanyang-dark] a {
@@ -397,22 +362,27 @@ html[data-hanyang-dark] a:is(:hover, :focus-visible) {
   text-decoration: underline !important;
 }
 
-/* Canvas list and navigation links can retain a light hover background. */
-html[data-hanyang-dark] :is(#content, #right-side, .list-view, .ic-list) a:not(:where(.Button,
-  .btn, .ui-button, .ic-DashboardCard *, .ic-app-header *, [role="menuitem"], .al-options *,
-  .ui-menu *)):is(:hover, :focus-visible) {
-  background: var(--hy-control) !important;
-  color: var(--hy-link) !important;
+html[data-hanyang-dark] .progress-bar__bar-container {
+  background-color: var(--hy-control) !important;
+  border-color: var(--hy-muted) !important;
 }
 
-html[data-hanyang-dark][data-hanyang-frame] :is(input, textarea, select) {
+html[data-hanyang-dark] .progress-bar__bar {
+  background-color: var(--hy-link) !important;
+}
+
+html[data-hanyang-dark][data-hanyang-frame] :is(input, textarea, select),
+html[data-hanyang-dark][data-hanyang-login] :is(input[type="text"], input[type="password"]) {
   background-color: var(--hy-control) !important;
   color: var(--hy-text) !important;
   border-color: var(--hy-border) !important;
 }
 
-html[data-hanyang-dark] :is(.header-bar, .headerBar, .quiz-submission, .question),
-html[data-hanyang-dark] :is(table, tr, th, td, .ui-tabs-panel, .ui-tabs .ui-tabs-nav li.ui-tabs-active),
+html[data-hanyang-dark] :is(.header-bar, .headerBar, .toolbarView, .quiz-submission, .question, .course_text,
+  .file-upload-submission),
+html[data-hanyang-dark] :is(table, tr, th, td),
+html[data-hanyang-dark] .ui-tabs-panel,
+html[data-hanyang-dark] .ui-tabs .ui-tabs-nav li.ui-tabs-active,
 html[data-hanyang-dark] :where(.submission-details-header, .submission-details-container,
   .submission-details-frame, .submission-details-comments, .submission-details-comments > div,
   .comments, #rubric_holder, .react-rubric .rating-tier),
@@ -423,18 +393,13 @@ html[data-hanyang-dark][data-hanyang-login] :is(body, #wrap, #header, #container
   border-color: var(--hy-border) !important;
 }
 
-html[data-hanyang-dark] .react-rubric .rating-tier.selected {
-  background: #20394b !important;
-}
+/* ==========================================================================
+   Shared status colors
+   ========================================================================== */
 
-/* Helper encodes distinct statuses in inline cell colors, not status classes. */
-html[data-hanyang-dark] #rn-table td[style*="background-color: rgb(195, 253, 184)"] {
-  background: #203d29 !important;
-  color: var(--hy-text) !important;
-}
-html[data-hanyang-dark] #rn-table td[style*="background-color: rgb(255, 204, 203)"] {
-  background: #4b2426 !important;
-  color: var(--hy-text) !important;
+/* Course search cards print their titles on a saturated color band. */
+html[data-hanyang-dark] .course_summary h3 a {
+  color: #fff !important;
 }
 
 /* Shared status classes keep their meaning on every LMS page. */
@@ -453,37 +418,114 @@ html[data-hanyang-dark] :is(.text-warning, .badge-warning, .label-warning) :wher
   color: #f3d58a !important;
 }
 
-html[data-hanyang-dark] :is(.badge-primary, .badge-info, .label-primary, .label-info) {
-  background-color: #20394b !important;
+html[data-hanyang-dark] :is(.badge-primary, .badge-info, .label-primary, .label-info, .bg-info, .list-group-item-info) {
+  background-color: var(--hy-info-bg) !important;
   color: var(--hy-link) !important;
 }
 
-html[data-hanyang-dark] :is(.badge-success, .label-success) {
-  background-color: #203d29 !important;
+html[data-hanyang-dark] :is(.badge-success, .label-success, .bg-success, .list-group-item-success) {
+  background-color: var(--hy-success-bg) !important;
 }
-html[data-hanyang-dark] :is(.badge-danger, .label-danger) {
-  background-color: #4b2426 !important;
+
+html[data-hanyang-dark] :is(.badge-danger, .label-danger, .bg-danger, .list-group-item-danger) {
+  background-color: var(--hy-danger-bg) !important;
 }
-html[data-hanyang-dark] :is(.badge-warning, .label-warning) {
+
+html[data-hanyang-dark] :is(.badge-warning, .label-warning, .bg-warning, .list-group-item-warning) {
   background-color: #483d20 !important;
 }
 
-/* The syllabus is an embedded portal document from a separate origin. */
-html[data-hanyang-dark] iframe[src^="https://portal.hanyang.ac.kr/"] {
-  filter: invert(0.92) hue-rotate(180deg) brightness(1.35);
-  background: #ebebeb;
+/* ==========================================================================
+   Canvas: layout and navigation
+   ========================================================================== */
+
+/* Keep the native sidebar image boxes in both themes. */
+.ic-app-header .menu-item-icon-container > img[src$="/hy_on_icon.png"] {
+  content: var(--hy-on-url);
 }
 
-html[data-hanyang-dark] #right-side .mini_calendar,
-html[data-hanyang-dark] #right-side .mini_calendar *,
-html[data-hanyang-dark] .fc :is(.fc-view-container, .fc-toolbar) {
-  background-color: var(--hy-bg) !important;
+.ic-app-header .menu-item-icon-container > img[src$="/hy_mooc_icon.png"] {
+  content: var(--hy-mooc-url);
 }
 
-/* Common raised surfaces used by Canvas message and notification components. */
+/* Canvas's content-height sidebar divider can stop midway down the page. */
+html[data-hanyang-dark] :is(#main, .ic-Layout-columns, .ic-Layout-contentWrapper, #left-side, #right-side) {
+  border-inline: 0 !important;
+}
+
+html[data-hanyang-dark] :is(.ic-app-header, .ic-app-header__main-navigation,
+  .ic-app-header__secondary-navigation) {
+  background-color: var(--hy-sidebar) !important;
+}
+
+html[data-hanyang-dark] #left-side {
+  min-height: 100% !important;
+  border-right: 1px solid var(--hy-border) !important;
+}
+
+html[data-hanyang-dark] .ic-app-header,
+html[data-hanyang-dark] .ic-app-header :is(a, button, svg),
+html[data-hanyang-dark] #dashboard-planner-header button svg,
+html[data-hanyang-dark][data-hanyang-frame] :is(summary, button, [role="button"]) :is(i,
+  svg, [class*="icon"], [class*="Icon"]) {
+  color: var(--hy-text) !important;
+  fill: currentColor !important;
+}
+
+html[data-hanyang-dark] [role="dialog"]:has(.GradesDisplay-styles__course) a,
+html[data-hanyang-dark] [role="dialog"]:has(.GradesDisplay-styles__course) a span,
+html[data-hanyang-dark] #breadcrumbs,
+html[data-hanyang-dark] #breadcrumbs :where(*) {
+  background: transparent !important;
+  color: var(--hy-link) !important;
+}
+
+/* jQuery UI dialogs share the InstUI backdrop and keep one surface throughout. */
+html[data-hanyang-dark] .ui-widget-overlay {
+  background: rgb(0 0 0 / 65%) !important;
+}
+
+html[data-hanyang-dark] :is(.ui-dialog, .ui-datepicker) :is(table, tr, th, td) {
+  background: transparent !important;
+}
+
+html[data-hanyang-dark] :is(.ui-dialog-titlebar, .ui-datepicker-header) {
+  background-image: none !important;
+}
+
+html[data-hanyang-dark] .ui-icon-closethick {
+  filter: brightness(0) invert(1);
+}
+
+/* Match the native transparent surface so theme changes never fade the button. */
+html[data-hanyang-dark] .ic-app-course-nav-toggle {
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+
+html[data-hanyang-dark] :is(.ic-app-header .menu-item__badge, .ic-DashboardCard__action-badge) {
+  background: linear-gradient(#bc3742, #891e2b) !important;
+  color: #fff !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 18%), 0 1px 3px rgb(0 0 0 / 55%);
+}
+
+/* Collapsed navigation labels and their arrows share a dark gray surface. */
+html[data-hanyang-dark] body:not(.primary-nav-expanded) .menu-item__text,
+html[data-hanyang-dark] :is(#nav-tray-portal, .fLzZc_bGBk) button,
+html[data-hanyang-dark] :is(.ic-avatar, .avatar, .avatar-initials, .ic-avatar__initials, .bpunF_bGBk) {
+  background-color: var(--hy-control) !important;
+  color: var(--hy-text) !important;
+}
+
+html[data-hanyang-dark] body:not(.primary-nav-expanded) .menu-item__text::after {
+  border-right-color: var(--hy-control) !important;
+}
+
+/* Common raised surfaces used by Canvas components. */
 html[data-hanyang-dark] :is(.messages, .messages > li, .ac-input-box, .ic-notification__content,
-  .ic-notification__message),
-html[data-hanyang-dark] #nav-tray-portal :is(.fLzZc_bGBk, div, section),
+  .ic-notification__message, .student-group-header),
+html[data-hanyang-dark] .fLzZc_bGBk,
+html[data-hanyang-dark] #nav-tray-portal :is(div, section),
 html[data-hanyang-dark] .discussions-container__wrapper,
 html[data-hanyang-dark] .discussions-container__wrapper :where(div, span, button) {
   background-color: var(--hy-overlay) !important;
@@ -491,52 +533,19 @@ html[data-hanyang-dark] .discussions-container__wrapper :where(div, span, button
   border-color: var(--hy-border) !important;
 }
 
-/* LearningX's non-attendance labels can appear in different module items. */
-html[data-hanyang-dark][data-hanyang-frame] .xnmb-module_item-meta_data-not_attendance {
-  color: var(--hy-muted) !important;
-  border-color: var(--hy-muted) !important;
-}
-
-html[data-hanyang-dark][data-hanyang-frame] .xnmb-module_item-meta_data-attendance_status {
-  background-color: var(--hy-surface-raised) !important;
-  color: var(--hy-text) !important;
-}
-
-html[data-hanyang-dark] #nav-tray-portal button > span {
+html[data-hanyang-dark] :is(#nav-tray-portal, .fLzZc_bGBk) button > span {
   background-color: inherit !important;
   color: inherit !important;
 }
 
-html[data-hanyang-dark] #nav-tray-portal button svg,
-html[data-hanyang-dark] #nav-tray-portal button svg * {
-  fill: #f0f2f4 !important;
-}
-
-html[data-hanyang-dark] #calendar_header,
-html[data-hanyang-dark] .agenda-wrapper,
-html[data-hanyang-dark] .agenda-wrapper :is(div, h3) {
-  background-color: var(--hy-bg) !important;
-  border-color: var(--hy-border) !important;
-}
-
-html[data-hanyang-dark] .event-details,
-html[data-hanyang-dark] .event-details :where(div) {
-  background-color: var(--hy-bg) !important;
-  color: var(--hy-text) !important;
-  border-color: var(--hy-border) !important;
-}
-
-html[data-hanyang-dark] .agenda-wrapper a {
-  filter: brightness(1.7);
-}
-
-html[data-hanyang-dark] body.discussions #content [class*="discussions-v2__wrapper"] {
-  background-color: var(--hy-overlay) !important;
+html[data-hanyang-dark] :is(#nav-tray-portal, .fLzZc_bGBk) button svg,
+html[data-hanyang-dark] :is(#nav-tray-portal, .fLzZc_bGBk) button svg * {
+  fill: var(--hy-text) !important;
 }
 
 /* Use the LMS's own marks on the dark navigation and dashboard. */
 html[data-hanyang-dark] .ic-app-header__logomark-container {
-  background: #141414 !important;
+  background: var(--hy-sidebar) !important;
 }
 
 html[data-hanyang-dark] .ic-app-header__logomark {
@@ -549,46 +558,14 @@ html[data-hanyang-dark] .ic-app-header__logomark::before {
   position: absolute;
   inset: 0;
   background: #fff;
-  -webkit-mask: var(--hy-symbol-url) center / 44px 44px no-repeat;
-  mask: var(--hy-symbol-url) center / 44px 44px no-repeat;
+  -webkit-mask: var(--hanyang-symbol-url) center / 44px 44px no-repeat;
+  mask: var(--hanyang-symbol-url) center / 44px 44px no-repeat;
 }
 
 html[data-hanyang-dark] .ic-sidebar-logo__image {
   filter: brightness(0) invert(1);
   transform: scale(1.4);
   transform-origin: center;
-}
-
-html[data-hanyang-dark] .context_list_context:is(:hover, :focus-within),
-html[data-hanyang-dark] :is(.al-options a, .ui-menu a, [role="menuitem"]):is(:hover, :focus),
-html[data-hanyang-dark] [role="menu"] :is([role="menuitemradio"], [role="menuitemcheckbox"]):is(:hover,
-  :focus-visible) {
-  background: var(--hy-hover) !important;
-}
-
-/* InstUI menus also use radio and checkbox menu items. */
-html[data-hanyang-dark] .dqmEK_caGd:has([role="menu"]) {
-  background: var(--hy-control) !important;
-  border-color: var(--hy-border) !important;
-}
-
-html[data-hanyang-dark] :is([role="menuitemradio"], [role="menuitemcheckbox"]) {
-  background: var(--hy-control) !important;
-  color: var(--hy-text) !important;
-}
-
-html[data-hanyang-dark] [role="menu"] :is([role="none"], [role="presentation"], span) {
-  background-color: transparent !important;
-  color: var(--hy-text) !important;
-}
-
-html[data-hanyang-dark] :is(span[style*="/images/messages/avatar-"], a.avatar[style*="/images/messages/avatar-"],
-  img[src*="/images/messages/avatar-"]) {
-  filter: invert(0.8);
-}
-
-html[data-hanyang-dark] :is(span, a.avatar)[style*="/images/messages/avatar-"] img {
-  filter: none;
 }
 
 /* Keep course title and navigation icon hues while improving contrast. */
@@ -603,11 +580,621 @@ html[data-hanyang-dark] :is(.module-sequence-footer, .module-sequence-footer-con
   border-color: var(--hy-border) !important;
 }
 
-/* Hanyang authentication page, kept separate from the LMS layout. */
-html[data-hanyang-dark][data-hanyang-login] body,
-html[data-hanyang-dark][data-hanyang-login] body * {
-  font-family: system-ui, sans-serif !important;
+/* ==========================================================================
+   Canvas: dashboard cards
+   ========================================================================== */
+
+/* Soften the loading animation while preserving the course colors after load. */
+html[data-hanyang-dark] .ic-DashboardCard__placeholder-svg {
+  opacity: 0.2;
 }
+
+html[data-hanyang-dark] .ic-DashboardCard__box {
+  background-color: var(--hy-bg) !important;
+}
+
+html[data-hanyang-dark] .ic-DashboardCard__header-title {
+  font-size: 16px !important;
+}
+
+html[data-hanyang-dark] .ic-DashboardCard__header-subtitle {
+  font-size: 12px !important;
+}
+
+html[data-hanyang-dark] .ic-DashboardCard__header_image,
+html[data-hanyang-dark] .ic-DashboardCard__header_image img {
+  /* Keep course-specific color bands and course artwork intact. */
+  filter: none !important;
+}
+
+html[data-hanyang-dark] .ic-DashboardCard__action-badge .unread_count {
+  color: #fff !important;
+}
+
+html[data-hanyang-dark] :is(.ic-DashboardCard, .ic-DashboardCard__details, .ic-DashboardCard__header_content,
+  .ic-DashboardCard__link, .ic-DashboardCard__action-container, .ic-DashboardCard__action-layout,
+  .ic-DashboardCard__footer) {
+  background: var(--hy-card) !important;
+}
+
+/* ==========================================================================
+   Canvas: dashboard list view
+   ========================================================================== */
+
+html[data-hanyang-dark] .planner-event {
+  background-color: var(--hy-bg) !important;
+  color: var(--hy-text) !important;
+}
+
+/* Dashboard list view: keep course-colored borders and icons. */
+html[data-hanyang-dark] #dashboard-planner :is(.PlannerApp, .planner-day, .planner-grouping,
+  .Grouping-styles__hero, .Grouping-styles__items, .planner-item,
+  .planner-completed-items),
+html[data-hanyang-dark] #dashboard-planner-header,
+html[data-hanyang-dark] #dashboard-planner-header .PlannerHeader {
+  background: var(--hy-bg) !important;
+  color: var(--hy-text) !important;
+}
+
+html[data-hanyang-dark] #dashboard-planner .PlannerApp > div > span > button,
+html[data-hanyang-dark] .question .header,
+html[data-hanyang-dark] .module-sequence-footer :is(a, button) {
+  background: var(--hy-surface-raised) !important;
+  color: var(--hy-text) !important;
+  border-color: var(--hy-border) !important;
+}
+
+html[data-hanyang-dark] #dashboard-planner .Grouping-styles__title {
+  background: var(--hy-bg) !important;
+}
+
+html[data-hanyang-dark] #dashboard-planner .Grouping-styles__title::after {
+  background: linear-gradient(transparent 0%, var(--hy-bg) 100%) !important;
+  border-color: transparent !important;
+}
+
+html[data-hanyang-dark] #dashboard-planner :is(.planner-day > div > span, .PlannerEmptyState-styles__subtitle) {
+  color: var(--hy-muted) !important;
+  background: transparent !important;
+}
+
+html[data-hanyang-dark] #dashboard-planner .Grouping-styles__items {
+  border-color: color-mix(in srgb, var(--eOFoE-titleColor, #67afe8) 70%, white) !important;
+}
+
+html[data-hanyang-dark] .BadgeList-styles__item > span {
+  background: var(--hy-surface-raised) !important;
+  color: var(--hy-text) !important;
+}
+
+html[data-hanyang-dark] .BadgeList-styles__item > span span {
+  color: var(--hy-text) !important;
+}
+
+/* ==========================================================================
+   Canvas: calendar and events
+   ========================================================================== */
+
+html[data-hanyang-dark] .event-details {
+  background: transparent !important;
+  color: var(--hy-text) !important;
+  border-color: var(--hy-border) !important;
+
+  /* The calendar popover reuses this class but floats above the grid. */
+  &[class*="carat-"] {
+    background: var(--hy-overlay) !important;
+
+    & :is(table, tr, th, td) {
+      background: transparent !important;
+    }
+  }
+}
+
+/* Keep the mini calendar grid invisible without changing cell dimensions. */
+html[data-hanyang-dark] #minical .fc-body :is(.fc-row, td) {
+  border-color: transparent !important;
+}
+
+html[data-hanyang-dark] #right-side .mini_calendar,
+html[data-hanyang-dark] #right-side .mini_calendar *,
+html[data-hanyang-dark] .fc :is(.fc-view-container, .fc-toolbar) {
+  background-color: var(--hy-bg) !important;
+}
+
+html[data-hanyang-dark] #calendar_header,
+html[data-hanyang-dark] .undated_event,
+html[data-hanyang-dark] .agenda-wrapper,
+html[data-hanyang-dark] .agenda-wrapper :is(div, h3) {
+  background-color: var(--hy-bg) !important;
+  border-color: var(--hy-border) !important;
+}
+
+html[data-hanyang-dark] .event-details::after {
+  display: none !important;
+}
+
+html[data-hanyang-dark] .agenda-wrapper a {
+  filter: brightness(1.7);
+}
+
+/* ==========================================================================
+   Canvas: assignments, grades and syllabus
+   ========================================================================== */
+
+html[data-hanyang-dark] .ic-Table--grades-summary-table .details i::before {
+  color: #fff !important;
+}
+
+html[data-hanyang-dark] .grade-summary-graph-component {
+  background-color: var(--hy-border) !important;
+  border-color: var(--hy-muted) !important;
+}
+
+/* Canvas draws six box-plot segments followed by the optional score marker. */
+html[data-hanyang-dark] .grade-summary-graph-component:nth-child(7 of .grade-summary-graph-component) {
+  background-color: var(--hy-link) !important;
+  border-color: var(--hy-bg) !important;
+}
+
+/* Canvas rows draw their separators with inset and outer shadows. */
+html[data-hanyang-dark] .ic-item-row {
+  box-shadow: 0 -1px 0 var(--hy-border), inset 0 -1px 0 var(--hy-border) !important;
+}
+
+html[data-hanyang-dark] .react-rubric .rating-tier.selected {
+  background: var(--hy-info-bg) !important;
+}
+
+/* Helper encodes distinct statuses in inline cell colors, not status classes. */
+html[data-hanyang-dark] #rn-table td[style*="background-color: rgb(195, 253, 184)"] {
+  background: var(--hy-success-bg) !important;
+  color: var(--hy-text) !important;
+}
+
+html[data-hanyang-dark] #rn-table td[style*="background-color: rgb(255, 204, 203)"] {
+  background: var(--hy-danger-bg) !important;
+  color: var(--hy-text) !important;
+}
+
+/* The syllabus is an embedded portal document from a separate origin. */
+html[data-hanyang-dark] iframe[src^="https://portal.hanyang.ac.kr/"] {
+  filter: invert(0.92) hue-rotate(180deg) brightness(1.35);
+  background: #ebebeb;
+}
+
+/* ==========================================================================
+   Canvas: inbox, files and discussions
+   ========================================================================== */
+
+html[data-hanyang-dark] .ac-result-wrapper::before {
+  border-bottom-color: var(--hy-border) !important;
+}
+
+html[data-hanyang-dark] .ac-result-wrapper::after {
+  border-bottom-color: var(--hy-control) !important;
+}
+
+html[data-hanyang-dark] .ac-input,
+html[data-hanyang-dark] [role="dialog"]:has(.GradesDisplay-styles__course) button {
+  background: transparent !important;
+  color: var(--hy-text) !important;
+}
+
+/* Inbox selection controls use a custom checkbox with a white surface. */
+html[data-hanyang-dark] .select-checkbox input[type="checkbox"]:not(:checked)+label span[aria-hidden="true"] {
+  background-color: var(--hy-control) !important;
+  border-color: #a0a0a0 !important;
+}
+
+/* Canvas uses background artwork for file icons and separate images for previews. */
+html[data-hanyang-dark] i.FilesystemObjectThumbnail {
+  filter: invert(0.87) hue-rotate(180deg) brightness(1.16);
+}
+
+html[data-hanyang-dark] body.discussions #content [class*="discussions-v2__wrapper"] {
+  background-color: var(--hy-overlay) !important;
+}
+
+/* ==========================================================================
+   LearningX tools
+   ========================================================================== */
+
+/* The grade book distinguishes headings, evaluation groups and totals. */
+html[data-hanyang-dark][data-hanyang-frame] .xngb-grade-table {
+  & thead {
+    --hy-bg: var(--hy-control);
+  }
+
+  & tfoot {
+    --hy-bg: var(--hy-sidebar);
+  }
+
+  & :is(.xngtb-final-score, .xngtf-final-grade) {
+    --hy-text: #bcbcbc;
+  }
+}
+
+html[data-hanyang-dark][data-hanyang-frame] .xngh-notification-wrapper {
+  --hy-bg: #291d1d;
+  --hy-border: #563434;
+
+  & > * {
+    color: #ff9090 !important;
+  }
+}
+
+/* LearningX All Posts switches the active class between its tabs. */
+html[data-hanyang-dark][data-hanyang-frame] .sc-ivTmOn {
+  background-color: transparent !important;
+  border-bottom-color: transparent !important;
+
+  &.civZwv {
+    color: var(--hy-link) !important;
+    border-bottom-color: currentColor !important;
+  }
+}
+
+html[data-hanyang-dark][data-hanyang-frame] .k-button-group > div:empty,
+html[data-hanyang-dark][data-hanyang-frame] .xnvmrd-no-resource-img {
+  background-color: transparent !important;
+  filter: invert(1) grayscale(1) brightness(2.8);
+}
+
+/* Keep the thumbnail visible behind its border. */
+html[data-hanyang-dark][data-hanyang-frame] .xnri-thumbnail-border {
+  background-color: transparent !important;
+}
+
+/* Triangles and separators attached to menus are drawn separately. */
+html[data-hanyang-dark] .ui-menu-carat,
+html[data-hanyang-dark] .ui-menu-carat span {
+  border-block-color: var(--hy-border) !important;
+}
+
+html[data-hanyang-dark] .dropdown-menu .divider {
+  background: var(--hy-border) !important;
+  border-color: transparent !important;
+}
+
+/* Resource rows use role="button" but their padding belongs to the list surface. */
+html[data-hanyang-dark][data-hanyang-frame] .xn-resource-item {
+  background-color: var(--hy-bg) !important;
+}
+
+html[data-hanyang-dark][data-hanyang-frame] .xnlaltas-table-column-attendance_status-icon.absent {
+  filter: brightness(1.5) !important;
+}
+
+/* Preserve LearningX state colors across buttons and attendance labels. */
+html[data-hanyang-dark][data-hanyang-frame] :is(.xnmb-link.all_completed, .xnalth-sort.selected,
+  .xnalt-table-column-section) {
+  --hy-control: #2269aa;
+  --hy-border: #5399d9;
+}
+
+html[data-hanyang-dark][data-hanyang-frame] .xnalt-table-column-section {
+  background-color: var(--hy-control) !important;
+  color: var(--hy-text) !important;
+
+  &.end {
+    --hy-control: #50565e;
+    --hy-border: #747c86;
+  }
+}
+
+html[data-hanyang-dark][data-hanyang-frame] .xnmb-link.locked {
+  --hy-control: var(--hy-card);
+  --hy-text: var(--hy-muted);
+}
+
+/* Older Kendo themes add a light gradient above the surface color. */
+html[data-hanyang-dark][data-hanyang-frame] :is(.k-button, .k-dropdown-wrap, .k-picker-wrap, .k-select,
+  .k-item, .k-tool, [class*="k-nav-"], .k-state-disabled, .k-switch-handle, .k-handle, .k-navigator, .k-toolbar, .k-header, .k-state-hover,
+  .k-state-selected, .k-state-active, .k-spreadsheet-filter, .k-task-offset,
+  .k-scheduler-navigation li, .k-scheduler-views li, .k-scheduler-footer li, .k-gantt-views li) {
+  background-image: none !important;
+}
+
+/* Only the board counters use white glyphs beside their counts. */
+html[data-hanyang-dark][data-hanyang-frame] #root .sc-kgUAyh > i:has(+ span) {
+  filter: brightness(0) invert(1) !important;
+}
+
+/* Module disclosure controls need no button surface or icon inversion. */
+html[data-hanyang-dark][data-hanyang-frame] .xnmb-module-left-wrapper,
+html[data-hanyang-dark][data-hanyang-frame] #root .xnmb-module-left-wrapper i {
+  background: transparent !important;
+  color: #fff !important;
+  filter: none !important;
+}
+
+/* LearningX's non-attendance labels can appear in different module items. */
+html[data-hanyang-dark][data-hanyang-frame] .xnmb-module_item-meta_data-not_attendance {
+  color: var(--hy-muted) !important;
+  border-color: var(--hy-muted) !important;
+}
+
+html[data-hanyang-dark][data-hanyang-frame] .xnmb-module_item-meta_data-attendance_status {
+  background-color: var(--hy-surface-raised) !important;
+  color: var(--hy-text) !important;
+}
+
+/* ==========================================================================
+   InstUI components
+   ========================================================================== */
+
+html[data-hanyang-dark] [role="dialog"]:has(.GradesDisplay-styles__course) button svg,
+html[data-hanyang-dark] [role="menu"] :is([role="menuitemradio"], [role="menuitemcheckbox"]) svg,
+html[data-hanyang-dark] .bgKsu_dtDb svg {
+  fill: currentColor !important;
+}
+
+html[data-hanyang-dark] .dqmEK_caGd :is(table, th, td) {
+  background: var(--hy-control) !important;
+  border-color: transparent !important;
+}
+
+html[data-hanyang-dark] .dqmEK_caGd td button {
+  border-color: transparent !important;
+}
+
+html[data-hanyang-dark] .dqmEK_caGd > .dqmEK_fAVq {
+  filter: invert(0.84);
+}
+
+html[data-hanyang-dark] :is(.bgKsu_dtDb, .qBMHb_cSXm) {
+  background: var(--hy-surface-raised) !important;
+  color: var(--hy-text) !important;
+  border-color: var(--hy-border) !important;
+}
+
+html[data-hanyang-dark] .ColorPicker__Container {
+  background-color: var(--hy-control) !important;
+  color: var(--hy-text) !important;
+}
+
+/* The modal wrapper is taller than the visible picker. */
+html[data-hanyang-dark] .ReactModal__Content.ColorPicker__Content-Modal {
+  background: transparent !important;
+}
+
+html[data-hanyang-dark] .right > .ColorPicker__Container::before,
+html[data-hanyang-dark] .right > .ColorPicker__Container::after {
+  border-left-color: var(--hy-border) !important;
+}
+
+/* Select chevrons use a fixed dark icon color. */
+html[data-hanyang-dark] svg.fTsnK_bGBk,
+html[data-hanyang-dark] svg.fTsnK_bGBk * {
+  color: var(--hy-muted) !important;
+  fill: currentColor !important;
+}
+
+/* ==========================================================================
+   Shared menus, tabs and interaction states
+   ========================================================================== */
+
+/* Selected items in navigation, autocomplete and Files. */
+html[data-hanyang-dark] .ef-item-row[aria-selected="true"],
+html[data-hanyang-dark] .ac-result.selected,
+html[data-hanyang-dark] .ic-app-header__menu-list-item--active :is(a, button),
+html[data-hanyang-dark] .ic-app-header a[aria-current="page"] {
+  background-color: var(--hy-selected) !important;
+}
+
+html[data-hanyang-dark] :is(.ic-app-header__menu-list-item--active :is(a, button), .ic-app-header a[aria-current="page"]),
+html[data-hanyang-dark] :is(.ic-app-header__menu-list-item--active :is(a, button), .ic-app-header a[aria-current="page"]) * {
+  color: #fff !important;
+  fill: currentColor !important;
+}
+
+/* Canvas list and navigation links can retain a light hover background. */
+html[data-hanyang-dark] :is(#content, #right-side, .list-view, .ic-list) a:not(:where(.Button,
+  .btn, .ui-button, .ic-DashboardCard *, .ic-app-header *, [role="menuitem"], .al-options *,
+  .ui-menu *, .avatar, .ic-avatar, .ef-name-col__link)):is(:hover, :focus-visible) {
+  background: var(--hy-control) !important;
+  color: var(--hy-link) !important;
+}
+
+html[data-hanyang-dark] :is(.ef-item-row, .context_list_context, .undated_event, .ac-token, .ac-result):is(:hover, :focus-within),
+html[data-hanyang-dark] .k-list :is(.k-list-item, .k-list-optionlabel):is(:hover, .k-focus, .k-selected),
+html[data-hanyang-dark] :is(.al-options a, .ui-menu a, [role="menuitem"]):is(:hover, :focus),
+html[data-hanyang-dark] [role="menu"] :is([role="menuitemradio"], [role="menuitemcheckbox"]):is(:hover,
+  :focus-visible) {
+  background: var(--hy-hover) !important;
+}
+
+/* Canvas, jQuery UI and Bootstrap paint these states with light native surfaces. */
+html[data-hanyang-dark] :is(.ui-tabs-nav li:not(.ui-tabs-active), .nav a, .pagination a, .pagination span,
+  .pager a, .pager span, .dropdown-menu a, .list-group-item:not([class*="list-group-item-"]), .context_module_item, .group_assignment,
+  .group_header, .tools .tool, .record_option, .collaborator-list li, .revision, .stream_header,
+  #help-dialog-options a, .ic-Expand-link__trigger, .showMore, .service, .group-description,
+  .outcome-level li, .outcome-level a, .ef-folder-header, .tree a, .treeLabel, .course_text,
+  .wizard_options_list .option, .message_type img, .ic-tokeninput-header, .ic-token-delete-button,
+  .messages > li, .autocomplete_menu li, .ui-selectmenu-menu li, .ui-datepicker .ui-state-default,
+  .ui-datepicker-header a, .fc-button, .dropdown-toggle, .k-tool):is(:hover, :focus, :active, .ui-state-hover, .ui-state-focus, .fc-state-hover,
+  .k-state-hover, .k-state-active),
+html[data-hanyang-dark] :is(.group_header, .revision, .record_option, .wizard_options_list .option,
+  .outcome-level li, .tree a, .pagination li, .nav li, .message_type img, .autocomplete_menu li):is(.active,
+  .open, .selected, .selected_option),
+html[data-hanyang-dark] :is(.nav, .pagination) :is(.active, .open) > :is(a, span),
+html[data-hanyang-dark] .outcome-level .selected a,
+html[data-hanyang-dark] .ic-Expand-link__trigger:is(:hover, :focus) .ic-Expand-link__layout,
+html[data-hanyang-dark] :is(.context_module_item_hover, .service-hover, .outcome-level-hover,
+  .outcome-level-hover li, .droppable-hover, .ef-item-selected, .activeDragTarget, .UploadDropZone__active,
+  .MoveDialog__folderItem--selected, .ui-state-highlight, .fc-highlight, .fc-state-hover, .fc-state-down, .fc-state-active),
+html[data-hanyang-dark] :is(.MoveDialog__folderItem--focused, .FolderTree__folderItem--focused) > .treeLabel,
+html[data-hanyang-dark] .ef-folder-content [aria-selected="true"] > .ef-folder-header,
+html[data-hanyang-dark] .ui-selectmenu-menu :is(.ui-state-focus, .ui-state-hover),
+html[data-hanyang-dark] .ui-datepicker .ui-state-active {
+  background: var(--hy-hover) !important;
+  color: var(--hy-text) !important;
+  border-color: var(--hy-border) !important;
+}
+
+html[data-hanyang-dark] .ui-datepicker .ui-state-default,
+html[data-hanyang-dark] :is(.fc-state-disabled, .ic-Input[disabled], .ic-Input[readonly]) {
+  background: var(--hy-control) !important;
+  color: var(--hy-muted) !important;
+  border-color: var(--hy-border) !important;
+}
+
+/* InstUI popovers, menus, listboxes, and tooltips. */
+html[data-hanyang-dark] :is(.dqmEK_caGd, [role="listbox"], [role="option"]) {
+  background: var(--hy-control) !important;
+  color: var(--hy-text) !important;
+  border-color: var(--hy-border) !important;
+}
+
+html[data-hanyang-dark] [role="option"] * {
+  color: inherit !important;
+}
+
+html[data-hanyang-dark] [role="option"]:is(:hover, [aria-selected="true"]) {
+  background: var(--hy-hover) !important;
+  color: var(--hy-text) !important;
+}
+
+html[data-hanyang-dark] :is(fieldset, legend, [role="tab"]) {
+  color: var(--hy-text) !important;
+}
+
+html[data-hanyang-dark] [role="tab"][aria-selected="true"] {
+  background-color: var(--hy-control) !important;
+  border-color: var(--hy-border) !important;
+  border-bottom-color: var(--hy-control) !important;
+}
+
+html[data-hanyang-dark] [role="tab"]:not([aria-selected="true"]):hover {
+  background-color: var(--hy-hover) !important;
+  color: var(--hy-text) !important;
+}
+
+html[data-hanyang-dark] :is([role="menuitemradio"], [role="menuitemcheckbox"]) {
+  background: var(--hy-control) !important;
+  color: var(--hy-text) !important;
+}
+
+html[data-hanyang-dark] [role="menu"] :is([role="none"], [role="presentation"], span) {
+  background-color: transparent !important;
+  color: var(--hy-text) !important;
+}
+
+/* ==========================================================================
+   LearningX: My Page
+   ========================================================================== */
+
+/* My Page has its own card colors, status icons and transparent controls. */
+html[data-hanyang-dashboard-dark] .xn-dash-board {
+  background-color: var(--hy-bg) !important;
+  color: var(--hy-text) !important;
+
+  & :where(*) {
+    border-color: var(--hy-border) !important;
+  }
+
+  & :is(.xn-student-course-container, .xnscc-body, .xn-head-total-sub-item,
+    .xndb-header-selected_term, .xndb-header-term_selector-wrap, .xnlstc-table-wrap,
+    .xnhti-tooltip-description) {
+    background-color: var(--hy-overlay) !important;
+  }
+
+  & :is(.xn-student-todo-container, .xn-student-learn-status-container) {
+    background-color: var(--hy-card) !important;
+  }
+
+  /* Shade the original category colors without dimming the labels. */
+  & .xn-head-total-item {
+    background-image: linear-gradient(rgb(0 0 0 / 42%), rgb(0 0 0 / 42%)) !important;
+  }
+
+  & .xn-head-total-item:has(.xnhti-icon.zero) {
+    background-color: #474747 !important;
+    background-image: none !important;
+  }
+
+  & :is(.xnhti-tooltip-description-wrapper, .xnhtsi-tooltip-description-wrapper) {
+    z-index: 2;
+  }
+
+  & :is(.xndb-header-button, .xndb-header-term_selector-button, .xnms-all-fold-btn,
+    .xnstc-header-redirect-link, .xnslsc-header-redirect-link) {
+    background-color: var(--hy-control) !important;
+    color: var(--hy-text) !important;
+
+    &:is(:hover, :focus-visible) {
+      background-color: var(--hy-hover) !important;
+    }
+  }
+
+  & :is(.xnscc-header-expand-button, .xnms-all-fold-btn, .xndb-header-selected_term-button,
+    .xndb-header-button, .xnstc-header-redirect-link, .xnslsc-header-redirect-link) > i {
+    filter: brightness(0) invert(1);
+  }
+
+  & :is(.xnscc-header-title, .xnsti-left-title, .xntc-link, .xnhti-tooltip-description,
+    .xndb-header-term_selector-wrap, .xn-learn-status-item,
+    .xnstc-header-title, .xnslsc-header-title, .xnhtsi-title, .xnms-my-subject-title) {
+    color: var(--hy-text) !important;
+  }
+
+  & :is(.xnscc-header-sub-title, .xntc-title, .xnsti-right-due-at, .xnlstc-table-caption) {
+    color: var(--hy-muted) !important;
+  }
+
+  & .xndb-header-selected_term-name {
+    color: #fff !important;
+  }
+
+  & .xnms-my-subject-title-count {
+    color: #bcbaff !important;
+  }
+
+  & :is(.xntc-count, .xnms-performance-optimization-description) {
+    filter: brightness(1.5);
+  }
+
+  & .xnlstc-table :is(th, td) {
+    border-color: #606c78 !important;
+  }
+
+  & .no-element {
+    background-color: var(--hy-border) !important;
+  }
+
+  & :is(.xn-learn-status-item:has(.attendance), .xnlstc-table-icon.attendance) {
+    --status-color: #79d88a;
+    --status-icon: url("https://learning.hanyang.ac.kr/learningx/images/attended-icon.svg") center / 12px 12px;
+  }
+
+  & :is(.xn-learn-status-item:has(.late), .xnlstc-table-icon.late) {
+    --status-color: #efd164;
+    --status-icon: url("https://learning.hanyang.ac.kr/learningx/images/late-icon.svg") center / 14px 13px;
+  }
+
+  & :is(.xn-learn-status-item:has(.absent), .xnlstc-table-icon.absent, .xnsti-right-dday-text) {
+    --status-color: #ff8185;
+    --status-icon: url("https://learning.hanyang.ac.kr/learningx/images/absent-icon.svg") center / 13px 13px;
+  }
+
+  & :is(.xn-learn-status-item:has(.none), .xnlstc-table-icon.none) {
+    --status-color: var(--hy-muted);
+    --status-icon: url("https://learning.hanyang.ac.kr/learningx/images/not-completed-icon.svg") center / 7px 2px;
+  }
+
+  & :is(.xnlsi-count, .xnsti-right-dday-text) {
+    color: var(--status-color) !important;
+  }
+
+  & :is(.xnlsi-icon, .xnlstc-table-icon):is(.attendance, .late, .absent, .none) {
+    background: var(--status-color) !important;
+    mask: var(--status-icon) no-repeat;
+  }
+}
+
+/* ==========================================================================
+   Hanyang login
+   ========================================================================== */
 
 html[data-hanyang-dark][data-hanyang-login] #wrap {
   min-height: 100vh;
@@ -618,6 +1205,10 @@ html[data-hanyang-dark][data-hanyang-login] #wrap {
 html[data-hanyang-dark][data-hanyang-login] #bottom {
   margin-top: auto;
   background: var(--hy-card) !important;
+}
+
+html[data-hanyang-dark][data-hanyang-login] #bottom .box {
+  background: transparent !important;
 }
 
 html[data-hanyang-dark][data-hanyang-login] .login {
@@ -639,13 +1230,4 @@ html[data-hanyang-dark][data-hanyang-login] .login_con {
 html[data-hanyang-dark][data-hanyang-login] .logo img {
   filter: brightness(0) invert(1) !important;
 }
-
-html[data-hanyang-dark][data-hanyang-login] :is(input[type="text"], input[type="password"]) {
-  background: var(--hy-control) !important;
-  color: var(--hy-text) !important;
-  border-color: var(--hy-border) !important;
-}
-
-html[data-hanyang-dark][data-hanyang-login] #login_btn {
-  background: #25618b !important;
 }
